@@ -12,7 +12,7 @@ const section = (route) => {
   if (route.startsWith('about')) return '#about';
   if (route.startsWith('deposit-') || route === 'deposits') return '#deposits';
   if (route.startsWith('loan')) return '#loans';
-  if (route.startsWith('calc')) return '#calculators';
+  if (route.startsWith('calc') || route.startsWith('emi-')) return '#calculators';
   return '#' + route;
 };
 

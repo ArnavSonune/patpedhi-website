@@ -13,7 +13,7 @@ export default function GalleryTeaser() {
         <div className="gallery-teaser">
           {gallery.slice(0, 5).map((g, i) => (
             <a key={i} href="#gallery" className={i === 0 ? 'big' : ''}>
-              <PhotoTile image={g.image} caption={tx(g.caption)} tone={g.tone} />
+              <PhotoTile image={g.image} caption={tx(g.caption) ?? t('gallery.soon')} tone={g.tone} />
             </a>
           ))}
         </div>

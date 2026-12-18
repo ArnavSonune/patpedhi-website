@@ -1,21 +1,39 @@
+import { useEffect } from 'react';
 import Field from './Field';
+import Disclaimer from '../common/Disclaimer';
 import { usePersist } from '../../lib/persist';
 import { useLang } from '../../lib/i18n';
 import { inr } from '../../lib/format';
+import { emi, rateRange, periodMonths } from '../../lib/scheme';
+import { loans } from '../../data/loans';
 
-export function emi(P, annualRate, months) {
-  const r = annualRate / 12 / 100;
-  if (!P || !months) return 0;
-  if (!r) return P / months;
-  return (P * r * (1 + r) ** months) / ((1 + r) ** months - 1);
-}
+// Loans whose rate is a plain % p.a. can pre-fill the calculator
+const emiLoans = loans.filter((l) => l.rateMin != null && l.rateType !== 'aboveFd');
 
-export default function EmiCalc() {
-  const { t } = useLang();
-  const [amount, setAmount] = usePersist('emi.amount', 500000);
+// Loan EMI calculator. preset = loan slug (from #emi-<slug>) → pre-fills rate and tenure.
+export default function EmiCalc({ preset }) {
+  const { t, tx } = useLang();
+  const [loan, setLoan] = usePersist('emi.loan', '');
+  const [amount, setAmount] = usePersist('emi.amount', 100000);
   const [rate, setRate] = usePersist('emi.rate', 12);
-  const [months, setMonths] = usePersist('emi.months', 60);
+  const [months, setMonths] = usePersist('emi.months', 12);
 
+  const applyLoan = (slug) => {
+    setLoan(slug);
+    const l = emiLoans.find((x) => x.slug === slug);
+    if (!l) return;
+    setRate(l.rateMin);
+    const m = periodMonths(l);
+    if (m) setMonths(m);
+  };
+
+  // Opened from a loan page → pre-fill once for that loan
+  useEffect(() => {
+    if (preset && emiLoans.some((l) => l.slug === preset)) applyLoan(preset);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preset]);
+
+  const selected = emiLoans.find((l) => l.slug === loan);
   const P = Number(amount) || 0, R = Number(rate) || 0, N = Number(months) || 0;
   const m = emi(P, R, N);
   const total = m * N;
@@ -25,9 +43,19 @@ export default function EmiCalc() {
   return (
     <div className="calc">
       <div className="calc-inputs">
-        <Field id="emi-amount" label={t('calc.loanAmount')} value={amount} onChange={setAmount} min={10000} max={5000000} step={10000} prefix="₹" />
-        <Field id="emi-rate" label={t('calc.rate')} value={rate} onChange={setRate} min={1} max={24} step={0.25} suffix="%" />
-        <Field id="emi-months" label={t('calc.months')} value={months} onChange={setMonths} min={3} max={240} step={1} />
+        <label className="select-field">
+          <span>{t('calc.scheme')}</span>
+          <select id="emi-loan" value={loan} onChange={(e) => applyLoan(e.target.value)}>
+            <option value="">{t('calc.anyLoan')}</option>
+            {emiLoans.map((l) => <option key={l.slug} value={l.slug}>{tx(l.name)} ({rateRange(l)})</option>)}
+          </select>
+        </label>
+        {selected && rateRange(selected) !== `${selected.rateMin}%` && (
+          <p className="calc-rate-note">{t('calc.rangeNote', { r: rateRange(selected) })}</p>
+        )}
+        <Field id="emi-amount" label={t('calc.loanAmount')} value={amount} onChange={setAmount} min={5000} max={5000000} step={5000} prefix="₹" />
+        <Field id="emi-rate" label={t('calc.rate')} value={rate} onChange={setRate} min={1} max={30} step={0.25} suffix="%" />
+        <Field id="emi-months" label={t('calc.months')} value={months} onChange={setMonths} min={1} max={120} step={1} />
       </div>
       <div className="calc-result">
         <span className="calc-label">{t('calc.emi')}</span>
@@ -40,6 +68,7 @@ export default function EmiCalc() {
           <div><dt><i className="dot i" />{t('calc.totalInterest')}</dt><dd>{inr(interest)}</dd></div>
           <div className="sum"><dt>{t('calc.totalPayment')}</dt><dd>{inr(total)}</dd></div>
         </dl>
+        <Disclaimer light />
       </div>
     </div>
   );

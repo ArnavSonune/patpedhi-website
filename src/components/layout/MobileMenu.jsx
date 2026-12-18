@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, X } from 'lucide-react';
 import Logo from './Logo';
 import Button from '../common/Button';
-import { navItems } from './navItems';
+import { navItems, megaLinks } from './navItems';
 import { useLang } from '../../lib/i18n';
 
 export default function MobileMenu({ open, onClose }) {
@@ -28,7 +28,7 @@ export default function MobileMenu({ open, onClose }) {
         <ul>
           {navItems.map((item) => {
             const kids = item.type === 'mega'
-              ? [{ label: t(item.allKey), href: item.href }, ...item.schemes.map((s) => ({ label: tx(s.name), href: `#${item.kind}-${s.slug}` }))]
+              ? [{ label: t(item.allKey), href: item.href }, ...megaLinks(item, t, tx)]
               : item.children?.map((c) => ({ label: t(c.key), href: c.href }));
             const isOpen = expanded === item.href;
             return (
@@ -40,7 +40,12 @@ export default function MobileMenu({ open, onClose }) {
                     </button>
                     {isOpen && (
                       <ul className="mobile-sub">
-                        {kids.map((k) => <li key={k.href}><a href={k.href}>{k.label}</a></li>)}
+                        {kids.map((k) => (
+                          <li key={k.href}>
+                            {k.group && <span className="mobile-group">{k.group}</span>}
+                            <a href={k.href} className={k.featured ? 'featured' : ''}>{k.featured && '★ '}{k.label}</a>
+                          </li>
+                        ))}
                       </ul>
                     )}
                   </>

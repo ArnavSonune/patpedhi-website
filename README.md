@@ -1,7 +1,7 @@
-# Patpedhi website (demo template)
+# Jai Maa Sharda Co-op. Credit Society Ltd. — website
 
 A React + Vite frontend for a co-operative credit society (patpedhi / patsanstha).
-All content is sample data. Replace it step by step as the real information arrives.
+Content comes from the data files below. Items marked TBC show "Details coming soon" until confirmed.
 
 ## Run it
 
@@ -15,20 +15,32 @@ npm run build      # production files in dist/
 
 | What | File |
 |---|---|
-| Society name, logo, phone, email, address, hours, social links, registration no. | `src/data/siteConfig.js` |
-| Deposit schemes (cards + detail pages) | `src/data/deposits.js` |
-| Loan schemes (cards + detail pages) | `src/data/loans.js` |
-| Term deposit rate slabs, "effective from" date | `src/data/rates.js` |
+| Society name, taglines, phones, email, address, hours, registration no. | `src/data/siteConfig.js` |
+| Loan schemes and loan categories | `src/data/loans.js` |
+| Deposit schemes (incl. Daily Collection example and table) | `src/data/deposits.js` |
+| "Why choose us" member benefits | `src/data/benefits.js` |
 | Home page slider | `src/data/hero.js` |
 | Branches | `src/data/branches.js` |
 | Board of directors, chairman's message, vision & mission | `src/data/directors.js` |
-| Gallery photos | `src/data/gallery.js` |
-| Download PDFs | `src/data/downloads.js` |
+| Gallery photos / Download PDFs | `src/data/gallery.js`, `src/data/downloads.js` |
 | Menu / button / heading text (English, Marathi) | `src/i18n/en.json`, `src/i18n/mr.json` |
 | Colours and fonts (Option A: Royal Trust) | top of `src/styles/index.css` |
 
-Text in data files can be a plain string or `{ en: '...', mr: '...' }`.
-Adding a scheme = adding one object to `deposits.js` or `loans.js`; its page is created automatically.
+Every card, menu, detail page, rate table and calculator reads from the data files.
+
+### Scheme fields (loans.js / deposits.js)
+
+`slug, category, icon, name{en,mr}, tagline{en,mr}, rateMin, rateMax, periodMin, periodMax, periodUnit, purposes[], features[{icon,en,mr}], status`
+
+- `status: 'tbc'` or a `null` value shows a small "माहिती लवकरच / Details coming soon" badge. Never fill in a rate that is not confirmed.
+- `rateType: 'aboveFd'` shows the rate as "X% above FD rate".
+- `periodText` replaces min/max (e.g. "Up to the FD tenure").
+- Adding a scheme = adding one object; its card, menu entry, page and table row appear automatically.
+
+### Calculations (`src/lib/scheme.js`)
+
+- Daily Collection interest = daily × rate% × n(n+1)/2 ÷ 365 (simple interest on the daily balance).
+- EMI = standard reducing-balance formula. `#emi-<loan-slug>` opens the calculator pre-filled for that loan.
 
 ## Images and PDFs
 
@@ -41,7 +53,7 @@ Put files in `public/` and point to them from the data files:
 ## Pages (hash routes)
 
 `#home`, `#about` (`#about-vision`, `#about-board`, `#about-chairman`), `#deposits`, `#deposit-<slug>`,
-`#loans`, `#loan-<slug>`, `#rates`, `#calculators` (`#calc-emi`, `#calc-fd`), `#branches`, `#gallery`,
+`#loans`, `#loan-<slug>`, `#rates`, `#calculators` (`#calc-emi`, `#calc-daily`, `#emi-<loan-slug>`), `#branches`, `#gallery`,
 `#download-forms`, `#contact`, `#sitemap`.
 
 Hash routes work on any static host. To switch to clean URLs later, replace `src/lib/router.js` with react-router.

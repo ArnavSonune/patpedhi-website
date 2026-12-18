@@ -1,53 +1,55 @@
-// Home page hero slides. art: one of 'savings' | 'gold' | 'home' | 'farm' | 'trust'
+// Home page hero slides. art: one of 'savings' | 'gold' | 'home' | 'farm' | 'trust' | 'vehicle'
 // (drawn illustrations in components/home/HeroArt.jsx). To use a photo instead, set image: '/images/banners/x.jpg'.
+// Titles use the society's own taglines (siteConfig.taglines) and scheme taglines.
 
 export const heroSlides = [
   {
-    art: 'savings',
-    title: { en: 'Grow your savings with term deposits', mr: 'मुदत ठेवींसह आपली बचत वाढवा' },
+    art: 'trust',
+    title: { en: 'Trust… Cooperation… Prosperity…', mr: 'विश्वास… सहकार्य… समृद्धी…' },
     text: {
-      en: 'Earn up to 9.25% p.a., with 0.50% extra for senior citizens.',
-      mr: 'वार्षिक 9.25% पर्यंत व्याज, ज्येष्ठ नागरिकांना 0.50% जास्त.',
+      en: 'Jai Maa Sharda Co-op. Credit Society, serving members since 1987–88.',
+      mr: 'जय माँ शारदा को-ऑप. क्रेडिट सोसायटी, 1987–88 पासून सभासदांच्या सेवेत.',
     },
-    cta: { label: { en: 'View deposit schemes', mr: 'ठेव योजना पहा' }, href: '#deposits' },
-    cta2: { label: { en: 'FD calculator', mr: 'मुदत ठेव कॅल्क्युलेटर' }, href: '#calc-fd' },
+    cta: { label: { en: 'Loan schemes', mr: 'कर्ज योजना' }, href: '#loans' },
+    cta2: { label: { en: 'Deposit schemes', mr: 'ठेव योजना' }, href: '#deposits' },
   },
   {
-    art: 'gold',
-    title: { en: 'Gold loan in about 30 minutes', mr: 'सुमारे 30 मिनिटांत सोनेतारण कर्ज' },
+    art: 'savings',
+    title: { en: "Today's small savings, tomorrow's big wealth!", mr: 'आजची छोटी बचत, उद्याची मोठी संपत्ती!' },
     text: {
-      en: 'Up to 75% of your gold value, with your ornaments kept safe in our locker.',
-      mr: 'सोन्याच्या मूल्याच्या 75% पर्यंत कर्ज, दागिने लॉकरमध्ये सुरक्षित.',
+      en: 'Daily Collection Scheme: save a fixed amount every day and earn 5% p.a. interest.',
+      mr: 'दैनिक ठेव संकलन योजना: दररोज ठराविक बचत करा आणि वार्षिक 5% व्याज मिळवा.',
     },
-    cta: { label: { en: 'Gold loan details', mr: 'सोनेतारण कर्ज माहिती' }, href: '#loan-gold' },
-    cta2: { label: { en: 'EMI calculator', mr: 'ईएमआय कॅल्क्युलेटर' }, href: '#calc-emi' },
+    cta: { label: { en: 'Daily Collection Scheme', mr: 'दैनिक ठेव संकलन योजना' }, href: '#deposit-daily-collection' },
+    cta2: { label: { en: 'Calculate your savings', mr: 'आपली बचत मोजा' }, href: '#calc-daily' },
   },
   {
     art: 'home',
-    title: { en: 'Your own home or shop, made easier', mr: 'स्वतःचे घर किंवा दुकान, आता सोपे' },
+    title: { en: 'Make the home of your dreams a reality!', mr: 'आपल्या स्वप्नातील घर आता साकार करा!' },
     text: {
-      en: 'Loans to buy, build or renovate, with up to 15 years to repay.',
-      mr: 'खरेदी, बांधकाम किंवा नूतनीकरणासाठी 15 वर्षांपर्यंत परतफेड.',
+      en: 'Housing loan at 10% – 13% p.a., repayable over 1 – 5 years.',
+      mr: 'वार्षिक 10% – 13% व्याजदराने गृह कर्ज, 1 – 5 वर्षांत परतफेड.',
     },
-    cta: { label: { en: 'Home loan details', mr: 'गृह कर्ज माहिती' }, href: '#loan-home-shop' },
+    cta: { label: { en: 'Housing loan details', mr: 'गृह कर्जाची माहिती' }, href: '#loan-housing' },
+    cta2: { label: { en: 'EMI calculator', mr: 'ईएमआय कॅल्क्युलेटर' }, href: '#emi-housing' },
   },
   {
-    art: 'farm',
-    title: { en: 'Loans for farmers and rural business', mr: 'शेतकरी आणि ग्रामीण व्यवसायासाठी कर्ज' },
+    art: 'gold',
+    title: { en: 'Instant loan… against your gold…!', mr: 'आपल्या सोन्यावर… त्वरित कर्ज…!' },
     text: {
-      en: 'Crop, tractor and pipeline loans with repayment that follows the harvest.',
-      mr: 'पीक, ट्रॅक्टर आणि पाइपलाइन कर्ज, हंगामानुसार परतफेड.',
+      en: 'Gold loan at 10% – 13% p.a. with minimal documents and instant approval.',
+      mr: 'वार्षिक 10% – 13% व्याजदराने सोने तारण कर्ज, कमी कागदपत्रे आणि त्वरित मंजुरी.',
     },
-    cta: { label: { en: 'Agriculture loan details', mr: 'शेती कर्ज माहिती' }, href: '#loan-agriculture' },
+    cta: { label: { en: 'Gold loan details', mr: 'सोने तारण कर्जाची माहिती' }, href: '#loan-gold' },
   },
   {
-    art: 'trust',
-    title: { en: 'Serving our members since 1995', mr: '1995 पासून सभासदांच्या सेवेत' },
+    art: 'vehicle',
+    title: { en: 'Your Dreams… Our Support…!', mr: 'स्वप्न तुमचे… साथ आमची…!' },
     text: {
-      en: 'A local co-operative society built on the trust of thousands of families.',
-      mr: 'हजारो कुटुंबांच्या विश्वासावर उभी असलेली स्थानिक सहकारी संस्था.',
+      en: 'Personal, vehicle and property loans with quick approval and flexible instalments.',
+      mr: 'वैयक्तिक, वाहन आणि मालमत्ता कर्ज, त्वरित मंजुरी आणि लवचिक हप्त्यांसह.',
     },
-    cta: { label: { en: 'About us', mr: 'आमच्याविषयी' }, href: '#about' },
-    cta2: { label: { en: 'Find a branch', mr: 'शाखा शोधा' }, href: '#branches' },
+    cta: { label: { en: 'View all loans', mr: 'सर्व कर्ज योजना' }, href: '#loans' },
+    cta2: { label: { en: 'Contact us', mr: 'संपर्क करा' }, href: '#contact' },
   },
 ];

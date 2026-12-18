@@ -29,14 +29,14 @@ export default function Gallery() {
       <section className="section">
         <div className="wrap gallery-grid">
           {gallery.map((g, i) => (
-            <PhotoTile key={i} image={g.image} caption={tx(g.caption)} tone={g.tone} onClick={() => setOpen(i)} />
+            <PhotoTile key={i} image={g.image} caption={tx(g.caption) ?? t('gallery.soon')} tone={g.tone} onClick={() => setOpen(i)} />
           ))}
         </div>
       </section>
       {cur && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={tx(cur.caption)} onClick={() => setOpen(null)}>
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={(tx(cur.caption) ?? t('gallery.soon'))} onClick={() => setOpen(null)}>
           <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <PhotoTile image={cur.image} caption={tx(cur.caption)} tone={cur.tone} />
+            <PhotoTile image={cur.image} caption={(tx(cur.caption) ?? t('gallery.soon'))} tone={cur.tone} />
             <button className="lb-btn lb-close" onClick={() => setOpen(null)} aria-label={t('nav.close')} autoFocus><X size={24} /></button>
             <button className="lb-btn lb-prev" onClick={() => setOpen((open - 1 + n) % n)} aria-label={t('btn.prev')}><ChevronLeft size={26} /></button>
             <button className="lb-btn lb-next" onClick={() => setOpen((open + 1) % n)} aria-label={t('btn.next')}><ChevronRight size={26} /></button>

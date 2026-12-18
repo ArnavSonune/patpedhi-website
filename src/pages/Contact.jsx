@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Phone, Mail, Clock, MapPin, CheckCircle2 } from 'lucide-react';
 import PageBanner from '../components/common/PageBanner';
+import Tbc from '../components/common/Tbc';
 import { siteConfig } from '../data/siteConfig';
 import { branches } from '../data/branches';
 import { usePersist } from '../lib/persist';
@@ -60,10 +61,12 @@ export default function Contact() {
 
           <aside className="contact-card light">
             <h2 className="h-xs">{t('common.headOffice')}</h2>
-            <p><MapPin size={18} aria-hidden="true" /> {tx(siteConfig.address)}</p>
-            <p><Phone size={18} aria-hidden="true" /> <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></p>
-            <p><Mail size={18} aria-hidden="true" /> <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
-            <p><Clock size={18} aria-hidden="true" /> {tx(siteConfig.hours)}</p>
+            <p><MapPin size={18} aria-hidden="true" /> {siteConfig.address ? tx(siteConfig.address) : <Tbc />}</p>
+            {siteConfig.phones.map((p) => (
+              <p key={p.href}><Phone size={18} aria-hidden="true" /> <span><a href={`tel:${p.href}`}>{p.number}</a> <small className="ph-label">{tx(p.label)}</small></span></p>
+            ))}
+            <p><Mail size={18} aria-hidden="true" /> {siteConfig.email ? <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> : <Tbc />}</p>
+            <p><Clock size={18} aria-hidden="true" /> {siteConfig.hours ? tx(siteConfig.hours) : <Tbc />}</p>
           </aside>
         </div>
       </section>

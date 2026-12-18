@@ -89,6 +89,24 @@ const scenes = {
       </g>
     </>
   ),
+  vehicle: (
+    <>
+      <ellipse cx="200" cy="292" rx="185" ry="14" fill={D} />
+      <path d="M20 282 H380" stroke="#ffffff55" strokeWidth="4" strokeDasharray="22 16" />
+      <g transform="translate(60 150)">
+        <path d="M10 90 L30 40 Q38 22 60 22 H170 Q192 22 204 40 L228 72 Q262 76 270 96 L272 112 H0 Z" fill={S} />
+        <path d="M58 38 H118 V72 H40 Z" fill={L} stroke={W} strokeWidth="3" />
+        <path d="M130 38 H178 L200 72 H130 Z" fill={L} stroke={W} strokeWidth="3" />
+        <rect x="244" y="88" width="22" height="10" rx="3" fill={G} />
+        <circle cx="66" cy="114" r="26" fill={D} stroke={G} strokeWidth="6" />
+        <circle cx="210" cy="114" r="26" fill={D} stroke={G} strokeWidth="6" />
+        <circle cx="66" cy="114" r="8" fill={W} />
+        <circle cx="210" cy="114" r="8" fill={W} />
+      </g>
+      <circle cx="320" cy="70" r="30" fill={G} stroke="#E8C95A" strokeWidth="4" />
+      <text x="320" y="83" textAnchor="middle" fontSize="36" fontWeight="700" fill={D} fontFamily="Poppins, sans-serif">₹</text>
+    </>
+  ),
   trust: (
     <>
       <ellipse cx="200" cy="296" rx="190" ry="14" fill={D} />

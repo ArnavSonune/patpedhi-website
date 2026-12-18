@@ -1,5 +1,8 @@
 import HeroSlider from '../components/home/HeroSlider';
 import QuickLinks from '../components/home/QuickLinks';
+import DailyFeature from '../components/home/DailyFeature';
+import LoanCategories from '../components/home/LoanCategories';
+import WhyChooseUs from '../components/home/WhyChooseUs';
 import SchemeCards from '../components/home/SchemeCards';
 import GalleryTeaser from '../components/home/GalleryTeaser';
 import ContactBlock from '../components/home/ContactBlock';
@@ -10,8 +13,10 @@ export default function Home() {
     <>
       <HeroSlider />
       <QuickLinks />
-      <SchemeCards kind="deposit" limit={6} />
-      <SchemeCards kind="loan" limit={6} />
+      <DailyFeature />
+      <LoanCategories />
+      <WhyChooseUs />
+      <SchemeCards kind="deposit" limit={4} />
       <GalleryTeaser />
       <ContactBlock />
     </>

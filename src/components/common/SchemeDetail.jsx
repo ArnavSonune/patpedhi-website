@@ -1,89 +1,143 @@
-import { Check, Calculator, MessageCircle } from 'lucide-react';
+import { Phone, MessageCircle, Calculator, Percent, CalendarRange } from 'lucide-react';
 import PageBanner from './PageBanner';
 import Button from './Button';
 import Icon from './Icon';
+import Tbc from './Tbc';
 import { SchemeCard, RateText } from './Card';
-import RateTable from './RateTable';
+import CollectionTable from '../daily/CollectionTable';
+import DailyExample from '../daily/DailyExample';
+import DailyCalc from '../calculators/DailyCalc';
 import { useLang } from '../../lib/i18n';
-import { inr } from '../../lib/format';
+import { periodRange } from '../../lib/scheme';
 import { siteConfig } from '../../data/siteConfig';
 
-// One template for every deposit and loan page. kind: 'deposit' | 'loan'
-export default function SchemeDetail({ scheme, kind, all, commonDocs }) {
-  const { t, tx } = useLang();
-  const isDep = kind === 'deposit';
-  const others = all.filter((s) => s.slug !== scheme.slug).slice(0, 3);
-  const docs = isDep ? commonDocs : [...(scheme.documents || []), ...commonDocs];
+// List of { icon, en, mr } items with icons (features, instructions)
+function IconList({ items }) {
+  const { tx } = useLang();
+  return (
+    <ul className="icon-list">
+      {items.map((f) => (
+        <li key={f.en}><span className="il-icon"><Icon name={f.icon} size={20} /></span>{tx(f)}</li>
+      ))}
+    </ul>
+  );
+}
 
-  const facts = isDep
-    ? [[t('common.minAmount'), inr(scheme.minAmount)], [t('common.tenure'), scheme.tenure]]
-    : [[t('common.maxAmount'), scheme.maxAmount], [t('common.tenure'), scheme.tenure], [t('common.interest'), scheme.rateText]];
+// One template for every deposit and loan page. kind: 'deposit' | 'loan'
+export default function SchemeDetail({ scheme, kind, all, groupName }) {
+  const { t, tx, lang } = useLang();
+  const isDep = kind === 'deposit';
+  const period = periodRange(scheme, lang);
+  const others = all
+    .filter((s) => s.slug !== scheme.slug)
+    .sort((a, b) => (b.category === scheme.category) - (a.category === scheme.category))
+    .slice(0, 3);
+  const isDaily = !!scheme.collection;
+  const empty = !scheme.features.length && !scheme.purposes?.length && !isDaily;
+  const calcHref = isDaily ? '#calc-daily' : !isDep && scheme.rateType !== 'aboveFd' ? `#emi-${scheme.slug}` : null;
 
   return (
     <>
       <PageBanner
         title={tx(scheme.name)}
-        intro={tx(scheme.short)}
+        intro={tx(scheme.tagline || scheme.summary)}
         crumbs={[{ label: t(isDep ? 'nav.deposits' : 'nav.loans'), href: isDep ? '#deposits' : '#loans' }, { label: tx(scheme.name) }]}
-      />
+      >
+        {scheme.tagline2 && <p className="banner-tag2">{tx(scheme.tagline2)}</p>}
+        <div className="highlight-boxes">
+          <div className="hbox">
+            <Percent size={22} aria-hidden="true" />
+            <span>{t('common.interest')}{scheme.interestType === 'simple' && ` (${t('common.simple')})`}</span>
+            <strong><RateText scheme={scheme} /></strong>
+          </div>
+          <div className="hbox">
+            <CalendarRange size={22} aria-hidden="true" />
+            <span>{t('common.period')}</span>
+            <strong>{period ?? <Tbc />}{scheme.periodNote && <small> ({tx(scheme.periodNote)})</small>}</strong>
+          </div>
+          {groupName && (
+            <div className="hbox">
+              <Icon name={scheme.icon} size={22} />
+              <span>{t('common.category')}</span>
+              <strong>{groupName}</strong>
+            </div>
+          )}
+        </div>
+      </PageBanner>
+
       <section className="section">
         <div className="wrap detail">
           <div className="detail-main">
-            <h2>{t('common.features')}</h2>
-            <ul className="ticks">
-              {scheme.features.map((f) => <li key={f}><Check size={18} aria-hidden="true" />{f}</li>)}
-            </ul>
-
-            {scheme.showSlabs && (
+            {scheme.purposes?.length > 0 && (
               <>
-                <h2>{t('common.fdSlabs')}</h2>
-                <RateTable />
-              </>
-            )}
-
-            {scheme.eligibility && (
-              <>
-                <h2>{t('common.eligibility')}</h2>
-                <ul className="ticks">
-                  {scheme.eligibility.map((f) => <li key={f}><Check size={18} aria-hidden="true" />{f}</li>)}
+                <h2>{tx(scheme.purposesTitle) || t('common.purposes')}</h2>
+                <ul className="chips">
+                  {scheme.purposes.map((p) => (
+                    <li key={p.en}><Icon name={p.icon} size={18} /> {tx(p)}</li>
+                  ))}
                 </ul>
               </>
             )}
 
-            <h2>{t('common.documents')}</h2>
-            <ol className="docs">
-              {docs.map((d) => <li key={d}>{d}</li>)}
-            </ol>
+            {scheme.features.length > 0 && (
+              <>
+                <h2>{t('common.features')}</h2>
+                <IconList items={scheme.features} />
+              </>
+            )}
+
+            {isDaily && (
+              <>
+                <h2>{t('daily.exampleHeading')}</h2>
+                <DailyExample scheme={scheme} />
+                <h2>{t('daily.tableHeading')}</h2>
+                <CollectionTable scheme={scheme} />
+                <h2>{t('daily.instructions')}</h2>
+                <IconList items={scheme.instructions} />
+                <h2>{t('nav.daily')}</h2>
+                <DailyCalc />
+              </>
+            )}
+
+            {empty && (
+              <div className="tbc-box">
+                <Tbc /> <p>{t('common.moreSoon')}</p>
+              </div>
+            )}
           </div>
 
           <aside className="detail-side">
             <div className="side-card">
               <span className="scheme-icon big"><Icon name={scheme.icon} size={30} /></span>
-              <span className="calc-label">{t('common.interest')}</span>
-              <div className="side-rate"><RateText scheme={scheme} kind={kind} /></div>
-              {isDep && scheme.rate != null && (
-                <p className="side-note">{t('common.seniorNote', { x: siteConfig.seniorExtra.toFixed(2) })}</p>
+              <h2 className="h-xs">{t('cta.title')}</h2>
+              <p className="side-note">{t('cta.text')}</p>
+              {siteConfig.phones.map((p) => (
+                <a key={p.href} className="side-phone" href={`tel:${p.href}`}>
+                  <Phone size={18} aria-hidden="true" />
+                  <span><small>{tx(p.label)}</small>{p.number}</span>
+                </a>
+              ))}
+              <Button href="#contact" variant="secondary"><MessageCircle size={18} aria-hidden="true" /> {t('btn.contactApply')}</Button>
+              {calcHref && (
+                <Button href={calcHref} variant="outline">
+                  <Calculator size={18} aria-hidden="true" /> {t(isDaily ? 'btn.checkDaily' : 'btn.checkEmi')}
+                </Button>
               )}
-              <dl className="facts">
-                {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-              </dl>
-              <Button href="#contact" variant="secondary"><MessageCircle size={18} aria-hidden="true" /> {t('btn.enquire')}</Button>
-              <Button href={isDep ? '#calc-fd' : '#calc-emi'} variant="outline">
-                <Calculator size={18} aria-hidden="true" /> {t(isDep ? 'btn.checkFd' : 'btn.checkEmi')}
-              </Button>
             </div>
           </aside>
         </div>
       </section>
 
-      <section className="section tint">
-        <div className="wrap">
-          <h2 className="h-sm">{t(isDep ? 'common.otherDeposits' : 'common.otherLoans')}</h2>
-          <div className="card-grid">
-            {others.map((s) => <SchemeCard key={s.slug} scheme={s} kind={kind} />)}
+      {others.length > 0 && (
+        <section className="section tint">
+          <div className="wrap">
+            <h2 className="h-sm">{t(isDep ? 'common.otherDeposits' : 'common.otherLoans')}</h2>
+            <div className="card-grid">
+              {others.map((s) => <SchemeCard key={s.slug} scheme={s} kind={kind} />)}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

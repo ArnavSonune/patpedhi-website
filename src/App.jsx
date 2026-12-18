@@ -33,6 +33,7 @@ function page(route) {
   if (route === 'rates') return <InterestRates />;
   if (route === 'calculators') return <Calculators />;
   if (route.startsWith('calc-')) return <Calculators which={route.slice(5)} />;
+  if (route.startsWith('emi-')) return <Calculators which="emi" loan={route.slice(4)} />;
   if (route === 'branches') return <Branches />;
   if (route === 'gallery') return <Gallery />;
   if (route === 'download-forms') return <Downloads />;
@@ -47,7 +48,7 @@ export default function App() {
 
   // New page → back to top (sub-sections scroll themselves)
   useEffect(() => {
-    if (!/^(about|calc)-/.test(route)) scrollTo(0, 0);
+    if (!/^(about|calc|emi)-/.test(route)) scrollTo(0, 0);
   }, [route]);
 
   useEffect(() => { document.title = tx(siteConfig.name); }, [tx]);

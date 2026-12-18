@@ -1,5 +1,5 @@
 import PageBanner from '../components/common/PageBanner';
-import { navItems } from '../components/layout/navItems';
+import { navItems, megaLinks } from '../components/layout/navItems';
 import { useLang } from '../lib/i18n';
 
 export default function Sitemap() {
@@ -12,7 +12,7 @@ export default function Sitemap() {
         <div className="wrap sitemap">
           {items.map((item) => {
             const kids = item.type === 'mega'
-              ? item.schemes.map((s) => ({ label: tx(s.name), href: `#${item.kind}-${s.slug}` }))
+              ? megaLinks(item, t, tx)
               : item.children?.map((c) => ({ label: t(c.key), href: c.href }));
             return (
               <div key={item.href}>

@@ -1,142 +1,194 @@
-// Loan schemes. One entry = one card + one detail page (#loan-<slug>).
-// rate: lowest rate (% p.a.) shown on cards. rateText: the full range for tables.
+// ─────────────────────────────────────────────────────────────
+//  LOAN SCHEMES — every loan card, menu, detail page, rate table and the
+//  EMI calculator read from this file.
+//
+//  Fields
+//    slug        URL name → page #loan-<slug>
+//    category    one of loanCategories[].id
+//    icon        lucide-react icon name (see components/common/Icon.jsx)
+//    name        { en, mr }
+//    tagline     { en, mr } or null      tagline2: optional second line
+//    summary     { en, mr } short line for cards when there is no tagline
+//    rateMin / rateMax   % per annum (null = not yet known)
+//    rateType    'pa' (default) | 'aboveFd' (rate is a margin above the FD rate)
+//    periodMin / periodMax / periodUnit ('year' | 'month' | 'day')
+//    periodText  { en, mr } instead of min/max (e.g. "FD tenure")
+//    purposes    [{ icon, en, mr }]  shown as chips
+//    purposesTitle  { en, mr } heading for the chips
+//    features    [{ icon, en, mr }]
+//    status      'confirmed' | 'tbc'   ('tbc' shows "Details coming soon")
+// ─────────────────────────────────────────────────────────────
+
+export const loanCategories = [
+  { id: 'personal', icon: 'User', name: { en: 'Personal & Salary', mr: 'वैयक्तिक व पगारदार' } },
+  { id: 'property', icon: 'House', name: { en: 'Property', mr: 'घर व मालमत्ता' } },
+  { id: 'vehicle', icon: 'Car', name: { en: 'Vehicle', mr: 'वाहन' } },
+  { id: 'gold', icon: 'Gem', name: { en: 'Gold', mr: 'सोने तारण' } },
+  { id: 'deposit', icon: 'Lock', name: { en: 'Against Deposits', mr: 'ठेव तारण' } },
+];
 
 export const loans = [
+  // ── A) Personal & Salary ──────────────────────────────────
   {
     slug: 'personal',
+    category: 'personal',
     icon: 'User',
-    name: { en: 'Personal Loan', mr: 'वैयक्तिक कर्ज' },
-    short: {
-      en: 'For family needs, medical costs, education or a celebration.',
-      mr: 'कौटुंबिक गरज, वैद्यकीय खर्च, शिक्षण किंवा समारंभासाठी.',
-    },
-    rate: 13.0,
-    rateText: '13.00% – 14.00%',
-    maxAmount: '₹5,00,000',
-    tenure: 'Up to 60 months',
-    features: ['Quick approval', 'Simple documents', 'Repay in easy monthly EMIs'],
-    eligibility: ['Member of the society', 'Regular income (salary or business)', 'Two guarantors who are members'],
-    documents: ['Salary slips or income proof', 'Bank statement for 6 months'],
+    name: { en: 'Personal Loan', mr: 'वैयक्तिक कर्ज (पर्सनल लोन)' },
+    tagline: { en: 'Our trusted support for all your needs!', mr: 'आपल्या गरजांसाठी, आमच्या विश्वासाची साथ!' },
+    tagline2: { en: 'Quick approval at a low interest rate!', mr: 'कमी व्याजदरात त्वरित मंजुरी!' },
+    rateMin: 16, rateMax: 16, rateType: 'pa',
+    periodMin: 1, periodMax: 3, periodUnit: 'year',
+    purposesTitle: { en: 'Use it for', mr: 'कर्जाचा उपयोग' },
+    purposes: [
+      { icon: 'House', en: 'Household needs', mr: 'घरगुती गरजांसाठी' },
+      { icon: 'GraduationCap', en: 'Education', mr: 'शिक्षणासाठी' },
+      { icon: 'HeartHandshake', en: 'Marriage', mr: 'लग्नासाठी' },
+      { icon: 'Stethoscope', en: 'Medical treatment', mr: 'वैद्यकीय उपचारासाठी' },
+      { icon: 'Plane', en: 'Travel', mr: 'प्रवासासाठी' },
+      { icon: 'Sparkles', en: 'Other personal needs', mr: 'इतर वैयक्तिक गरजांसाठी' },
+    ],
+    features: [
+      { icon: 'Zap', en: 'Quick approval', mr: 'त्वरित मंजुरी' },
+      { icon: 'Percent', en: 'Low interest rate', mr: 'कमी व्याजदर' },
+    ],
+    status: 'confirmed',
   },
   {
-    slug: 'gold',
-    icon: 'Gem',
-    name: { en: 'Gold Loan', mr: 'सोनेतारण कर्ज' },
-    short: {
-      en: 'Instant loan against your gold ornaments, in about 30 minutes.',
-      mr: 'सोन्याच्या दागिन्यांवर तात्काळ कर्ज, सुमारे 30 मिनिटांत.',
+    slug: 'salary',
+    category: 'personal',
+    icon: 'Wallet',
+    name: { en: 'Salary Deduction Loan', mr: 'पगारातून कपात कर्ज' },
+    tagline: null,
+    summary: {
+      en: 'For salaried members, repaid through deduction from the monthly salary.',
+      mr: 'पगारदार सभासदांसाठी, मासिक पगारातून हप्ता कपात होणारे कर्ज.',
     },
-    rate: 9.5,
-    rateText: '9.50% – 11.00%',
-    maxAmount: 'Up to 75% of gold value',
-    tenure: 'Up to 12 months',
-    features: ['Disbursed in about 30 minutes', 'Ornaments kept safely in a locker', 'No guarantor needed', 'Pay interest monthly, principal at the end'],
-    eligibility: ['Member of the society', 'Ownership of the gold ornaments'],
-    documents: ['Gold ornaments for valuation'],
+    rateMin: 14, rateMax: 14, rateType: 'pa',
+    periodMin: 1, periodMax: 1, periodUnit: 'year',
+    features: [],
+    status: 'confirmed',
   },
+
+  // ── B) Property ───────────────────────────────────────────
   {
-    slug: 'vehicle',
-    icon: 'Car',
-    name: { en: 'Vehicle Loan', mr: 'वाहन कर्ज' },
-    short: {
-      en: 'Two-wheeler, car or commercial vehicle on easy EMIs.',
-      mr: 'दुचाकी, चारचाकी किंवा व्यावसायिक वाहनासाठी कर्ज.',
-    },
-    rate: 11.0,
-    rateText: '11.00% – 12.50%',
-    maxAmount: 'Up to 85% of on-road price',
-    tenure: 'Up to 84 months',
-    features: ['New and used vehicles', 'Fast processing with dealer quotation', 'Fixed monthly EMI'],
-    eligibility: ['Member of the society', 'Regular income', 'Driving licence'],
-    documents: ['Dealer quotation', 'Income proof', 'Driving licence'],
+    slug: 'housing',
+    category: 'property',
+    icon: 'House',
+    name: { en: 'Housing Loan', mr: 'गृह कर्ज' },
+    tagline: { en: 'Make the home of your dreams a reality!', mr: 'आपल्या स्वप्नातील घर आता साकार करा!' },
+    rateMin: 10, rateMax: 13, rateType: 'pa',
+    periodMin: 1, periodMax: 5, periodUnit: 'year',
+    features: [
+      { icon: 'Target', en: 'Fulfil your dream of owning a home', mr: 'स्वतःच्या घराचे स्वप्न पूर्ण करा' },
+      { icon: 'Percent', en: 'Loan at a low interest rate', mr: 'कमी व्याजदरात कर्ज' },
+      { icon: 'Zap', en: 'Quick approval', mr: 'त्वरित मंजुरी' },
+      { icon: 'CalendarClock', en: 'Flexible EMIs', mr: 'लवचिक हप्ते' },
+      { icon: 'ClipboardCheck', en: 'Simple process', mr: 'सोपी प्रक्रिया' },
+    ],
+    status: 'confirmed',
   },
   {
     slug: 'property-mortgage',
+    category: 'property',
     icon: 'Building2',
-    name: { en: 'Property Mortgage Loan', mr: 'मालमत्ता तारण कर्ज' },
-    short: {
-      en: 'A larger loan against your house, flat, shop or land.',
-      mr: 'घर, फ्लॅट, दुकान किंवा जमिनीच्या तारणावर मोठे कर्ज.',
+    name: { en: 'Property Mortgage Loan', mr: 'मालमत्ता गहाण कर्ज' },
+    tagline: { en: 'Financial support for the home of your dreams!', mr: 'आपल्या स्वप्नांच्या घरासाठी आर्थिक आधार!' },
+    rateMin: 11, rateMax: 13, rateType: 'pa',
+    periodMin: 1, periodMax: 3, periodUnit: 'year',
+    purposesTitle: { en: 'Use it for', mr: 'कर्जाचा उपयोग' },
+    purposes: [
+      { icon: 'House', en: 'Your home', mr: 'घरासाठी' },
+      { icon: 'Briefcase', en: 'Your business', mr: 'व्यवसायासाठी' },
+      { icon: 'Target', en: 'Other goals', mr: 'स्वप्नपूर्तीसाठी' },
+    ],
+    features: [
+      { icon: 'Building2', en: 'Loan against your property', mr: 'आपल्या मालमत्तेवर कर्ज' },
+      { icon: 'ClipboardCheck', en: 'Easy process', mr: 'सोपी प्रक्रिया' },
+      { icon: 'Percent', en: 'Attractive interest rates', mr: 'आकर्षक व्याजदर' },
+      { icon: 'ShieldCheck', en: 'Safe and trustworthy', mr: 'सुरक्षित व विश्वासार्ह' },
+      { icon: 'Zap', en: 'Quick approval', mr: 'त्वरित मंजुरी' },
+    ],
+    status: 'confirmed',
+  },
+
+  // ── C) Vehicle ────────────────────────────────────────────
+  {
+    slug: 'vehicle',
+    category: 'vehicle',
+    icon: 'Car',
+    name: { en: 'Vehicle Loan', mr: 'वाहन कर्ज योजना' },
+    tagline: { en: 'For your journey… our support goes with you!', mr: 'आपल्या प्रवासासाठी… आमच्या सहकार्याची साथ!' },
+    rateMin: 18, rateMax: 24, rateType: 'pa',
+    periodMin: 1, periodMax: 3, periodUnit: 'year',
+    purposesTitle: { en: 'Vehicles covered', mr: 'कोणत्या वाहनांसाठी' },
+    purposes: [
+      { icon: 'Car', en: 'Cars', mr: 'चारचाकी (कार)' },
+      { icon: 'Bike', en: 'Two-wheelers', mr: 'दुचाकी' },
+      { icon: 'Bus', en: 'Vans', mr: 'व्हॅन' },
+      { icon: 'Truck', en: 'Commercial vehicles', mr: 'व्यावसायिक वाहने' },
+    ],
+    features: [
+      { icon: 'ClipboardCheck', en: 'Easy process', mr: 'सोपी प्रक्रिया' },
+      { icon: 'Percent', en: 'Attractive interest rates', mr: 'आकर्षक व्याजदर' },
+      { icon: 'Zap', en: 'Quick approval', mr: 'त्वरित मंजुरी' },
+      { icon: 'CalendarClock', en: 'Flexible EMIs', mr: 'लवचिक हप्ते' },
+      { icon: 'Smile', en: 'Friendly service', mr: 'आपुलकीची सेवा' },
+    ],
+    status: 'confirmed',
+  },
+
+  // ── D) Gold ───────────────────────────────────────────────
+  {
+    slug: 'gold',
+    category: 'gold',
+    icon: 'Gem',
+    name: { en: 'Gold Loan', mr: 'सोने तारण कर्ज' },
+    tagline: { en: 'Instant loan… against your gold…!', mr: 'आपल्या सोन्यावर… त्वरित कर्ज…!' },
+    rateMin: 10, rateMax: 13, rateType: 'pa',
+    periodMin: 1, periodMax: 2, periodUnit: 'year',
+    features: [
+      { icon: 'Zap', en: 'Instant approval', mr: 'त्वरित मंजुरी' },
+      { icon: 'ShieldCheck', en: 'Safe and trusted', mr: 'सुरक्षित व विश्वासार्ह' },
+      { icon: 'FileCheck', en: 'Minimal documents', mr: 'कमी कागदपत्रे' },
+      { icon: 'CalendarClock', en: 'Easy instalment plans', mr: 'सोयीस्कर हप्ते योजना' },
+    ],
+    status: 'confirmed',
+  },
+
+  // ── E) Against Deposits ───────────────────────────────────
+  {
+    slug: 'fd-loan',
+    category: 'deposit',
+    icon: 'Landmark',
+    name: { en: 'Loan against Fixed Deposit', mr: 'ठेवीवर कर्ज (एफ.डी. वर)' },
+    tagline: null,
+    summary: {
+      en: 'Get a loan against your fixed deposit without closing it.',
+      mr: 'मुदत ठेव न मोडता त्यावर कर्ज मिळवा.',
     },
-    rate: 12.0,
-    rateText: '12.00% – 13.50%',
-    maxAmount: '₹25,00,000',
-    tenure: 'Up to 120 months',
-    features: ['High loan amount', 'Long repayment period', 'For business or personal needs'],
-    eligibility: ['Member of the society', 'Clear title to the property', 'Repayment capacity'],
-    documents: ['Property papers (7/12, 8A, index II, sale deed)', 'Valuation report', 'Search and title report', 'Income proof'],
+    rateMin: 2, rateMax: 2, rateType: 'aboveFd',
+    periodText: { en: 'Up to the FD tenure', mr: 'मुदत ठेवीच्या कालावधीपर्यंत' },
+    features: [],
+    status: 'tbc', // "2% above FD rate" to be confirmed
   },
   {
-    slug: 'home-shop',
-    icon: 'House',
-    name: { en: 'Home / Shop Loan', mr: 'गृह / दुकान कर्ज' },
-    short: {
-      en: 'Buy, build or renovate your home or shop.',
-      mr: 'घर किंवा दुकान खरेदी, बांधकाम आणि नूतनीकरणासाठी.',
+    slug: 'rd-loan',
+    category: 'deposit',
+    icon: 'Repeat',
+    name: { en: 'Loan against Recurring Deposit', mr: 'आर.डी. वर कर्ज' },
+    tagline: null,
+    summary: {
+      en: 'Get a loan against your recurring deposit.',
+      mr: 'आपल्या आवर्ती ठेवीवर कर्ज मिळवा.',
     },
-    rate: 10.5,
-    rateText: '10.50% – 12.00%',
-    maxAmount: '₹30,00,000',
-    tenure: 'Up to 180 months',
-    features: ['Purchase, construction or renovation', 'Long tenure, lower EMI', 'Part-payment allowed'],
-    eligibility: ['Member of the society', 'Regular income', 'Approved plan and title'],
-    documents: ['Agreement to sale or approved plan', 'Property papers', 'Income proof'],
-  },
-  {
-    slug: 'deposit-loan',
-    icon: 'Lock',
-    name: { en: 'Loan Against Deposit', mr: 'ठेव तारण कर्ज' },
-    short: {
-      en: 'Get money against your FD or RD without breaking it.',
-      mr: 'मुदत किंवा आवर्त ठेव न मोडता त्यावर कर्ज.',
-    },
-    rate: 2.0,
-    rateText: '2% above deposit rate',
-    maxAmount: 'Up to 90% of the deposit',
-    tenure: 'Until deposit maturity',
-    features: ['No guarantor needed', 'Same-day disbursement', 'Your deposit keeps earning interest'],
-    eligibility: ['Holder of a term or recurring deposit with the society'],
-    documents: ['Original deposit receipt'],
-    rateIsMargin: true,
-  },
-  {
-    slug: 'business',
-    icon: 'Briefcase',
-    name: { en: 'Business Loan', mr: 'व्यवसाय कर्ज' },
-    short: {
-      en: 'Working capital and cash credit for shops, traders and small industry.',
-      mr: 'दुकानदार, व्यापारी आणि लघुउद्योगांसाठी खेळते भांडवल.',
-    },
-    rate: 12.5,
-    rateText: '12.50% – 14.00%',
-    maxAmount: '₹15,00,000',
-    tenure: 'Up to 60 months / yearly cash credit',
-    features: ['Cash credit and term loan options', 'For stock, machinery or expansion', 'Interest only on the amount used (cash credit)'],
-    eligibility: ['Member of the society', 'Business running for at least 2 years', 'Shop act or GST registration'],
-    documents: ['Shop act / GST certificate', 'ITR for 2 years', 'Bank statement for 1 year'],
-  },
-  {
-    slug: 'agriculture',
-    icon: 'Tractor',
-    name: { en: 'Agriculture Loan', mr: 'शेती कर्ज' },
-    short: {
-      en: 'For crops, tractors, pipelines, wells and farm equipment.',
-      mr: 'पीक, ट्रॅक्टर, पाइपलाइन, विहीर आणि शेती अवजारांसाठी.',
-    },
-    rate: 10.0,
-    rateText: '10.00% – 11.50%',
-    maxAmount: '₹10,00,000',
-    tenure: 'Up to 84 months',
-    features: ['Repayment linked to the harvest season', 'Tractor and equipment finance', 'Drip and pipeline loans'],
-    eligibility: ['Member of the society', 'Owner of agricultural land'],
-    documents: ['7/12 and 8A extract', 'Quotation for equipment, if any'],
+    rateMin: 12, rateMax: 12, rateType: 'pa',
+    periodMin: 1, periodMax: 1, periodUnit: 'year',
+    features: [],
+    status: 'confirmed',
   },
 ];
 
-export const loanCommonDocuments = [
-  'Loan application form',
-  'Aadhaar card and PAN card',
-  'Two passport-size photographs',
-  'Address proof',
-  'Guarantor documents (where required)',
-];
+export const loansByCategory = loanCategories.map((c) => ({
+  ...c,
+  loans: loans.filter((l) => l.category === c.id),
+}));

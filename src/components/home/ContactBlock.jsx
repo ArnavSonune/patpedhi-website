@@ -1,5 +1,6 @@
 import { MapPin, Phone, Clock, Mail, Navigation } from 'lucide-react';
 import Button from '../common/Button';
+import Tbc from '../common/Tbc';
 import { branches } from '../../data/branches';
 import { siteConfig } from '../../data/siteConfig';
 import { useLang } from '../../lib/i18n';
@@ -21,11 +22,13 @@ export default function ContactBlock() {
                 <MapPin size={18} aria-hidden="true" />
                 <div>
                   <strong>{tx(b.name)}</strong>
-                  <span>{b.address}</span>
+                  <span>{b.address ?? <Tbc />}</span>
                 </div>
-                <a href={mapLink(b.mapQuery)} target="_blank" rel="noopener" aria-label={`${t('btn.directions')}: ${tx(b.name)}`}>
-                  <Navigation size={18} aria-hidden="true" />
-                </a>
+                {b.mapQuery && (
+                  <a href={mapLink(b.mapQuery)} target="_blank" rel="noopener" aria-label={`${t('btn.directions')}: ${tx(b.name)}`}>
+                    <Navigation size={18} aria-hidden="true" />
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -33,10 +36,12 @@ export default function ContactBlock() {
         </div>
         <div className="contact-card">
           <h3>{t('home.talk')}</h3>
-          <p><Phone size={18} aria-hidden="true" /> <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></p>
-          <p><Mail size={18} aria-hidden="true" /> <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
-          <p><Clock size={18} aria-hidden="true" /> {tx(siteConfig.hours)}</p>
-          <p><MapPin size={18} aria-hidden="true" /> {tx(siteConfig.address)}</p>
+          {siteConfig.phones.map((p) => (
+            <p key={p.href}><Phone size={18} aria-hidden="true" /> <span><a href={`tel:${p.href}`}>{p.number}</a> <small className="ph-label">{tx(p.label)}</small></span></p>
+          ))}
+          <p><Mail size={18} aria-hidden="true" /> {siteConfig.email ? <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> : <Tbc />}</p>
+          <p><Clock size={18} aria-hidden="true" /> {siteConfig.hours ? tx(siteConfig.hours) : <Tbc />}</p>
+          <p><MapPin size={18} aria-hidden="true" /> {siteConfig.address ? tx(siteConfig.address) : <Tbc />}</p>
           <Button href="#contact" variant="secondary">{t('btn.contactUs')}</Button>
         </div>
       </div>

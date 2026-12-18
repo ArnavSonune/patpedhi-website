@@ -1,12 +1,10 @@
 import {
-  Wallet, Store, CalendarDays, Repeat, Landmark, HandCoins, TrendingUp, Banknote, Baby,
-  User, Gem, Car, Building2, House, Lock, Briefcase, Tractor, PiggyBank, Coins,
+  Wallet, Store, CalendarDays, Repeat, Landmark, HandCoins, TrendingUp, Banknote, Baby, User, Gem, Car, Building2, House, Lock, Briefcase, Tractor, PiggyBank, Coins, GraduationCap, HeartHandshake, Stethoscope, Plane, Sparkles, Bike, Bus, Truck, Zap, Percent, ShieldCheck, FileCheck, CalendarClock, Smile, Users, Gift, Target, ClipboardCheck, Receipt, BookOpen, Clock, Info,
 } from 'lucide-react';
 
 // Icons that data files can refer to by name. Add more from lucide-react here.
 const map = {
-  Wallet, Store, CalendarDays, Repeat, Landmark, HandCoins, TrendingUp, Banknote, Baby,
-  User, Gem, Car, Building2, House, Lock, Briefcase, Tractor, PiggyBank, Coins,
+  Wallet, Store, CalendarDays, Repeat, Landmark, HandCoins, TrendingUp, Banknote, Baby, User, Gem, Car, Building2, House, Lock, Briefcase, Tractor, PiggyBank, Coins, GraduationCap, HeartHandshake, Stethoscope, Plane, Sparkles, Bike, Bus, Truck, Zap, Percent, ShieldCheck, FileCheck, CalendarClock, Smile, Users, Gift, Target, ClipboardCheck, Receipt, BookOpen, Clock, Info,
 };
 
 export default function Icon({ name, size = 24, ...rest }) {

@@ -4,7 +4,7 @@ import { useLang } from '../../lib/i18n';
 const links = [
   { key: 'nav.rates', href: '#rates', Icon: Percent },
   { key: 'nav.emi', href: '#calc-emi', Icon: Calculator },
-  { key: 'nav.fd', href: '#calc-fd', Icon: PiggyBank },
+  { key: 'nav.daily', href: '#calc-daily', Icon: PiggyBank },
   { key: 'nav.branches', href: '#branches', Icon: MapPin },
   { key: 'nav.downloads', href: '#download-forms', Icon: Download },
 ];

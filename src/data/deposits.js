@@ -1,178 +1,74 @@
-// Deposit schemes. One entry = one card + one detail page (#deposit-<slug>).
-// icon: any lucide-react icon name (https://lucide.dev/icons).
-// rate: number (% p.a.) shown on cards, or null if not applicable.
+// ─────────────────────────────────────────────────────────────
+//  DEPOSIT SCHEMES — cards, menu, detail pages, rate table and the
+//  Daily Collection calculator read from this file.
+//  Same fields as loans.js (no category). Extra, optional:
+//    featured      true = highlighted in the menu and on the home page
+//    example       { daily, days } worked example (figures are calculated)
+//    collection    { amounts: [...], days: [...] } deposit-only table
+//    instructions  [{ icon, en, mr }] "member instructions" list
+// ─────────────────────────────────────────────────────────────
 
 export const deposits = [
   {
-    slug: 'saving',
+    slug: 'daily-collection',
+    icon: 'PiggyBank',
+    featured: true,
+    name: { en: 'Daily Collection Scheme', mr: 'दैनिक ठेव संकलन योजना' },
+    tagline: { en: "Today's small savings, tomorrow's big wealth!", mr: 'आजची छोटी बचत, उद्याची मोठी संपत्ती!' },
+    tagline2: { en: 'Safe savings, a strong future!', mr: 'सुरक्षित बचत, सशक्त भविष्य!' },
+    rateMin: 5, rateMax: 5, rateType: 'pa', interestType: 'simple',
+    periodMin: 1, periodMax: 1, periodUnit: 'year',
+    periodNote: { en: '365 days', mr: '365 दिवस' },
+    features: [
+      { icon: 'CalendarDays', en: 'Fixed daily deposit facility', mr: 'दररोज ठराविक रक्कम जमा करण्याची सुविधा' },
+      { icon: 'Clock', en: 'Save at your convenience', mr: 'आपल्या सोयीनुसार बचत' },
+      { icon: 'Target', en: 'Builds financial discipline', mr: 'आर्थिक शिस्त लागते' },
+      { icon: 'BookOpen', en: 'Every deposit entered in your passbook', mr: 'प्रत्येक जमा रकमेची पासबुकमध्ये नोंद' },
+      { icon: 'HandCoins', en: 'Amount returned on maturity with interest as per rules', mr: 'मुदतपूर्तीनंतर नियमानुसार व्याजासह रक्कम परत' },
+    ],
+    instructions: [
+      { icon: 'Clock', en: 'Deposit your amount on time', mr: 'ठरलेली रक्कम वेळेवर जमा करा' },
+      { icon: 'Receipt', en: 'Always collect a receipt', mr: 'प्रत्येक वेळी पावती घ्या' },
+      { icon: 'BookOpen', en: 'Check the entry in your passbook', mr: 'पासबुकमधील नोंद तपासा' },
+      { icon: 'Info', en: "Understand the scheme's terms and conditions", mr: 'योजनेचे नियम व अटी समजून घ्या' },
+    ],
+    example: { daily: 100, days: 365 },
+    collection: { amounts: [50, 100, 200, 500], days: [100, 200, 300] },
+    status: 'confirmed',
+  },
+  {
+    slug: 'savings',
     icon: 'Wallet',
-    name: { en: 'Saving Deposit', mr: 'बचत ठेव' },
-    short: {
-      en: 'Everyday savings account with interest on your daily balance.',
-      mr: 'दैनंदिन शिलकीवर व्याज देणारे बचत खाते.',
-    },
-    rate: 4.0,
-    minAmount: 500,
-    tenure: 'No fixed tenure',
-    features: [
-      'Interest calculated on daily balance',
-      'Cheque book and passbook facility',
-      'SMS alerts on every transaction',
-      'Nomination facility available',
-    ],
-  },
-  {
-    slug: 'current',
-    icon: 'Store',
-    name: { en: 'Current Deposit', mr: 'चालू ठेव' },
-    short: {
-      en: 'For traders and businesses with many transactions every day.',
-      mr: 'व्यापारी आणि व्यावसायिकांसाठी चालू खाते.',
-    },
-    rate: null,
-    minAmount: 2000,
-    tenure: 'No fixed tenure',
-    features: [
-      'Unlimited deposits and withdrawals',
-      'Cheque book facility',
-      'Suitable for shops, firms and businesses',
-      'Account statement on request',
-    ],
-  },
-  {
-    slug: 'daily',
-    icon: 'CalendarDays',
-    name: { en: 'Daily Deposit (Pigmy)', mr: 'दैनिक ठेव (पिग्मी)' },
-    short: {
-      en: 'Save a small amount every day, collected at your doorstep.',
-      mr: 'दररोज थोडी बचत, आपल्या दारात संकलन.',
-    },
-    rate: 5.0,
-    minAmount: 20,
-    tenure: '12 months',
-    features: [
-      'Daily collection by our agent at your shop or home',
-      'Start with as little as ₹20 a day',
-      'Loan facility against the balance',
-      'Ideal for small traders and vendors',
-    ],
-  },
-  {
-    slug: 'recurring',
-    icon: 'Repeat',
-    name: { en: 'Recurring Deposit', mr: 'आवर्त ठेव' },
-    short: {
-      en: 'Deposit a fixed amount every month and get a lump sum at maturity.',
-      mr: 'दरमहा ठराविक रक्कम भरा, मुदतीअंती एकरकमी रक्कम मिळवा.',
-    },
-    rate: 8.5,
-    minAmount: 100,
-    tenure: '12 to 120 months',
-    features: [
-      'Monthly instalment from ₹100',
-      'Choose a tenure from 1 to 10 years',
-      'Loan up to 90% of the balance',
-      'Extra rate for senior citizens',
-    ],
+    name: { en: 'Savings Account', mr: 'बचत खाते' },
+    tagline: null,
+    summary: { en: 'A savings account for your everyday needs.', mr: 'दैनंदिन व्यवहारांसाठी बचत खाते.' },
+    rateMin: null, rateMax: null,
+    periodMin: null, periodMax: null, periodUnit: 'year',
+    features: [],
+    status: 'tbc',
   },
   {
     slug: 'fixed',
     icon: 'Landmark',
-    name: { en: 'Term / Fixed Deposit', mr: 'मुदत ठेव' },
-    short: {
-      en: 'Lock in a higher rate for a fixed period, from 46 days to 5 years.',
-      mr: '46 दिवस ते 5 वर्षांसाठी जास्त व्याजदर.',
-    },
-    rate: 9.25,
-    minAmount: 1000,
-    tenure: '46 days to 60 months',
-    showSlabs: true,
-    features: [
-      'Higher returns than a saving account',
-      'Interest paid monthly, quarterly or at maturity',
-      'Loan up to 90% of the deposit',
-      '0.50% extra for senior citizens',
-      'Auto-renewal on request',
-    ],
+    name: { en: 'Fixed Deposit', mr: 'मुदत ठेव' },
+    tagline: null,
+    summary: { en: 'Deposit a lump sum for a fixed period.', mr: 'ठराविक कालावधीसाठी एकरकमी ठेव.' },
+    rateMin: null, rateMax: null,
+    periodMin: null, periodMax: null, periodUnit: 'year',
+    features: [],
+    status: 'tbc',
   },
   {
-    slug: 'mis',
-    icon: 'HandCoins',
-    name: { en: 'Monthly Income Scheme', mr: 'मासिक प्राप्ती योजना' },
-    short: {
-      en: 'Invest once and receive interest in your account every month.',
-      mr: 'एकदा गुंतवणूक करा, दरमहा व्याज मिळवा.',
-    },
-    rate: 8.5,
-    minAmount: 10000,
-    tenure: '36 to 60 months',
-    features: [
-      'Fixed monthly income credited to your saving account',
-      'Good for retired members and pensioners',
-      'Principal returned at maturity',
-      'Nomination facility available',
-    ],
-  },
-  {
-    slug: 'double',
-    icon: 'TrendingUp',
-    name: { en: 'Double Deposit', mr: 'दामदुप्पट ठेव' },
-    short: {
-      en: 'Your deposit doubles at maturity.',
-      mr: 'मुदतीअंती आपली ठेव दुप्पट.',
-    },
-    rate: 9.0,
-    minAmount: 5000,
-    tenure: '96 months',
-    features: [
-      'Amount doubles in 96 months',
-      'One-time investment',
-      'Loan facility against the deposit',
-      'Certificate issued on deposit',
-    ],
-  },
-  {
-    slug: 'lakhpati',
-    icon: 'Banknote',
-    name: { en: 'Lakhpati Deposit', mr: 'लखपती ठेव' },
-    short: {
-      en: 'Small monthly savings that grow into ₹1 lakh.',
-      mr: 'छोट्या मासिक बचतीतून ₹1 लाख.',
-    },
-    rate: 8.5,
-    minAmount: 700,
-    tenure: '84 to 120 months',
-    features: [
-      'Fixed monthly instalment',
-      'Receive ₹1,00,000 at maturity',
-      'Choose your instalment and tenure',
-      'Loan facility against the balance',
-    ],
-  },
-  {
-    slug: 'balkalyan',
-    icon: 'Baby',
-    name: { en: 'Balkalyan Deposit', mr: 'बालकल्याण ठेव' },
-    short: {
-      en: "Save for your child's education and future.",
-      mr: 'मुलांच्या शिक्षणासाठी आणि भविष्यासाठी बचत.',
-    },
-    rate: 8.75,
-    minAmount: 200,
-    tenure: 'Until the child turns 18',
-    features: [
-      'Account in the name of a minor, run by a guardian',
-      'Higher rate for long-term saving',
-      'Lump sum for education or marriage',
-      'Flexible monthly instalment',
-    ],
+    slug: 'recurring',
+    icon: 'Repeat',
+    name: { en: 'Recurring Deposit', mr: 'आवर्ती ठेव' },
+    tagline: null,
+    summary: { en: 'Save a fixed amount every month.', mr: 'दरमहा ठराविक रकमेची बचत.' },
+    rateMin: null, rateMax: null,
+    periodMin: null, periodMax: null, periodUnit: 'month',
+    features: [],
+    status: 'tbc',
   },
 ];
 
-export const depositDocuments = [
-  'Membership form and share amount',
-  'Aadhaar card',
-  'PAN card',
-  'Two passport-size photographs',
-  'Address proof (light bill, ration card, etc.)',
-];
+export const dailyScheme = deposits.find((d) => d.slug === 'daily-collection');

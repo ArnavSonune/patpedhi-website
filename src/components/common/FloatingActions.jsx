@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, ArrowUp } from 'lucide-react';
 import { WhatsApp } from './Icon';
-import { siteConfig } from '../../data/siteConfig';
+import { siteConfig, mainPhone } from '../../data/siteConfig';
 import { useLang } from '../../lib/i18n';
 
 export default function FloatingActions() {
@@ -19,7 +19,7 @@ export default function FloatingActions() {
       <a className="fab fab-wa" href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener" aria-label={t('btn.whatsapp')} title={t('btn.whatsapp')}>
         <WhatsApp />
       </a>
-      <a className="fab fab-call" href={`tel:${siteConfig.phoneHref}`} aria-label={`${t('btn.call')} ${siteConfig.phone}`} title={siteConfig.phone}>
+      <a className="fab fab-call" href={`tel:${mainPhone.href}`} aria-label={`${t('btn.call')} ${mainPhone.number}`} title={mainPhone.number}>
         <Phone size={22} />
       </a>
       <button

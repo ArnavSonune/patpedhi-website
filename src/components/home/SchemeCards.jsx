@@ -12,14 +12,14 @@ export default function SchemeCards({ kind, limit = 6 }) {
   const list = (isDep ? deposits : loans).slice(0, limit);
   const href = isDep ? '#deposits' : '#loans';
   return (
-    <section className={`section ${isDep ? 'tint' : ''}`}>
+    <section className={`section ${isDep ? '' : 'tint'}`}>
       <div className="wrap">
         <SectionTitle
           title={t(isDep ? 'home.depositTitle' : 'home.loanTitle')}
           sub={t(isDep ? 'home.depositSub' : 'home.loanSub')}
           action={<a className="link-more" href={href}>{t('btn.viewAll')} <ArrowRight size={16} aria-hidden="true" /></a>}
         />
-        <div className="card-grid">
+        <div className={`card-grid${list.length === 4 ? ' four' : ''}`}>
           {list.map((s) => <SchemeCard key={s.slug} scheme={s} kind={kind} />)}
         </div>
       </div>

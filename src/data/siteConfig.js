@@ -1,53 +1,55 @@
 // ─────────────────────────────────────────────────────────────
-//  ALL SOCIETY-SPECIFIC DETAILS LIVE HERE (and in the other data/ files).
-//  For a new patpedhi: change this file, the data files and the images.
+//  SOCIETY DETAILS — name, contact, taglines, registration.
 //  Text fields can be a plain string or { en: '...', mr: '...' }.
+//  A value of null means "not known yet": the site shows "Details coming soon".
 //  Theme colours are in src/styles/index.css (:root variables).
 // ─────────────────────────────────────────────────────────────
 
 export const siteConfig = {
   name: {
-    en: 'Demo Nagari Sahakari Patsanstha Ltd.',
-    mr: 'डेमो नागरी सहकारी पतसंस्था मर्या.',
+    en: 'Jai Maa Sharda Co-op. Credit Society Ltd.',
+    mr: 'जय माँ शारदा को-ऑप. क्रेडिट सोसायटी लि.',
   },
-  shortName: { en: 'Demo Patsanstha', mr: 'डेमो पतसंस्था' },
-  tagline: {
-    en: 'Your trusted partner in savings and credit',
-    mr: 'बचत आणि कर्जासाठी आपला विश्वासू साथीदार',
+  shortName: { en: 'Jai Maa Sharda Credit Society', mr: 'जय माँ शारदा क्रेडिट सोसायटी' },
+
+  // Main tagline (under the logo, page title)
+  tagline: { en: 'Trust… Cooperation… Prosperity…', mr: 'विश्वास… सहकार्य… समृद्धी…' },
+  // Other taglines (hero, banners, footer)
+  taglines: {
+    savings: { en: 'Your Savings – Your Progress!', mr: 'आपली बचत – आपली प्रगती!' },
+    dreams: { en: 'Your Dreams… Our Support…!', mr: 'स्वप्न तुमचे… साथ आमची…!' },
+    trust: { en: 'With the support of your trust…!', mr: 'आपल्या विश्वासाची साथ…!' },
+    drops: { en: 'Drop by drop, savings grow into wealth!', mr: 'थेंब थेंब साचते, बचतीतून संपत्ती वाढते!' },
   },
+
   // Path to a logo image in /public/images, e.g. '/images/logo.png'. null = drawn emblem.
   logo: null,
-  established: 1995,
-  registration: {
-    en: 'Registered under the Maharashtra Co-operative Societies Act, 1960 · Reg. No. XXXX/XXXX',
-    mr: 'महाराष्ट्र सहकारी संस्था अधिनियम, 1960 अंतर्गत नोंदणीकृत · नोंदणी क्र. XXXX/XXXX',
-  },
+  established: { en: '1987–88', mr: '1987–88' },
+  registrationNo: 'बीओएम/डब्लूपी/आरएसआर/सी/आर/११०८/सन ८७-८८',
 
-  phone: '+91 20 0000 0000',
-  phoneHref: '+912000000000',
-  whatsapp: '910000000000', // country code + number, no "+" or spaces
-  email: 'info@example.com',
-  hours: {
-    en: 'Mon–Sat · 10:00 am – 6:00 pm',
-    mr: 'सोम–शनि · सकाळी 10:00 – सायं. 6:00',
-  },
-  address: {
-    en: 'Head Office, Main Road, Your City, Maharashtra 400000',
-    mr: 'मुख्य कार्यालय, मेन रोड, आपले शहर, महाराष्ट्र 400000',
-  },
+  // Phones: first one is the main number (top bar, call button)
+  phones: [
+    { number: '+91 84339 63171', href: '+918433963171', label: { en: 'Main', mr: 'मुख्य' }, status: 'tbc' },
+    { number: '+91 99303 30474', href: '+919930330474', label: { en: 'Daily collection', mr: 'दैनिक ठेव संकलन' }, status: 'tbc' },
+  ],
+  whatsapp: '918433963171', // country code + number, no "+" or spaces — TBC: confirm this number uses WhatsApp
+
+  // Not known yet → shown as "Details coming soon"
+  email: null,
+  hours: null,
+  address: null,
 
   social: {
-    facebook: 'https://facebook.com/',
-    instagram: 'https://instagram.com/',
-    youtube: 'https://youtube.com/',
+    facebook: null,
+    instagram: null,
+    youtube: null,
   },
 
-  // Extra rate for senior citizens on term deposits (shown on cards & tables)
-  seniorExtra: 0.5,
-
-  // Shown once in the footer while the site has sample content. Set to null when live.
+  // Shown once in the footer while parts of the site are placeholders. Set to null when complete.
   demoNote: {
-    en: 'Demo website: names, rates, figures and photos are sample content.',
-    mr: 'डेमो वेबसाइट: नावे, व्याजदर, आकडे आणि फोटो नमुना स्वरूपात आहेत.',
+    en: 'Some details (address, timings, board members, deposit rates) are still being added.',
+    mr: 'काही माहिती (पत्ता, वेळा, संचालक मंडळ, ठेवींचे व्याजदर) लवकरच उपलब्ध होईल.',
   },
 };
+
+export const mainPhone = siteConfig.phones[0];
