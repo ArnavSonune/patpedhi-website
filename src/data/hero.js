@@ -5,7 +5,7 @@
 export const heroSlides = [
   {
     art: 'trust',
-    title: { en: 'Trust… Cooperation… Prosperity…', mr: 'विश्वास… सहकार्य… समृद्धी…' },
+    title: { en: 'Trust · Cooperation · Prosperity', mr: 'विश्वास · सहकार्य · समृद्धी' },
     text: {
       en: 'Jai Maa Sharda Co-op. Credit Society, serving members since 1987–88.',
       mr: 'जय माँ शारदा को-ऑप. क्रेडिट सोसायटी, 1987–88 पासून सभासदांच्या सेवेत.',
@@ -35,7 +35,7 @@ export const heroSlides = [
   },
   {
     art: 'gold',
-    title: { en: 'Instant loan… against your gold…!', mr: 'आपल्या सोन्यावर… त्वरित कर्ज…!' },
+    title: { en: 'Instant loan · against your gold!', mr: 'आपल्या सोन्यावर · त्वरित कर्ज!' },
     text: {
       en: 'Gold loan at 10% – 13% p.a. with minimal documents and instant approval.',
       mr: 'वार्षिक 10% – 13% व्याजदराने सोने तारण कर्ज, कमी कागदपत्रे आणि त्वरित मंजुरी.',
@@ -44,7 +44,7 @@ export const heroSlides = [
   },
   {
     art: 'vehicle',
-    title: { en: 'Your Dreams… Our Support…!', mr: 'स्वप्न तुमचे… साथ आमची…!' },
+    title: { en: 'Your Dreams · Our Support!', mr: 'स्वप्न तुमचे · साथ आमची!' },
     text: {
       en: 'Personal, vehicle and property loans with quick approval and flexible instalments.',
       mr: 'वैयक्तिक, वाहन आणि मालमत्ता कर्ज, त्वरित मंजुरी आणि लवचिक हप्त्यांसह.',
