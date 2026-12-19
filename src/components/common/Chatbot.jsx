@@ -4,6 +4,10 @@ import { MessageCircle, X, Send, Phone, ArrowRight, RotateCcw } from 'lucide-rea
 import { WhatsApp } from './Icon';
 import { reply, welcome, mask } from '../../lib/chatbot';
 import { useLang } from '../../lib/i18n';
+import en from '../../i18n/en.json';
+import mr from '../../i18n/mr.json';
+
+const dict = { en, mr };
 
 // Help chat (rule-based). Messages live only in this browser tab: nothing is saved or sent.
 // Answers come from lib/chatbot.js, which reads the same data files as the website.
@@ -19,7 +23,10 @@ function Rich({ text }) {
 }
 
 export default function Chatbot() {
-  const { t, lang } = useLang();
+  const { lang: siteLang } = useLang();
+  // The chat has its own language choice; it starts in the site's language
+  const [lang, setLang] = useState(siteLang);
+  const t = (k) => dict[lang][k] ?? k;
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState([]);
   const [input, setInput] = useState('');
@@ -28,9 +35,11 @@ export default function Chatbot() {
   const launcher = useRef(null);
 
   // Start (or restart) the conversation in the current language
-  const reset = () => setMsgs([{ from: 'bot', ...welcome(lang) }]);
+  const reset = (l = lang) => setMsgs([{ from: 'bot', ...welcome(l) }]);
+  const chooseLang = (l) => { if (l !== lang) { setLang(l); reset(l); } };
   useEffect(() => { if (open && msgs.length === 0) reset(); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (msgs.length) reset(); }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Site language switched → follow it
+  useEffect(() => { setLang(siteLang); if (msgs.length) reset(siteLang); }, [siteLang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Keep the newest message in view
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }); }, [msgs]);
@@ -84,9 +93,14 @@ export default function Chatbot() {
               <strong>{t('chat.title')}</strong>
               <small>{t('chat.sub')}</small>
             </div>
-            <button className="cb-icon" onClick={reset} aria-label={t('chat.restart')} title={t('chat.restart')}><RotateCcw size={18} /></button>
+            <button className="cb-icon" onClick={() => reset()} aria-label={t('chat.restart')} title={t('chat.restart')}><RotateCcw size={18} /></button>
             <button className="cb-icon" onClick={close} aria-label={t('chat.close')} title={t('chat.close')}><X size={20} /></button>
           </header>
+
+          <div className="cb-lang" role="group" aria-label="Language / भाषा">
+            <button onClick={() => chooseLang('en')} aria-pressed={lang === 'en'} lang="en">English</button>
+            <button onClick={() => chooseLang('mr')} aria-pressed={lang === 'mr'} lang="mr">मराठी</button>
+          </div>
 
           <div className="cb-list" ref={list} aria-live="polite">
             {msgs.map((m, i) => (

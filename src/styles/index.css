@@ -728,3 +728,6 @@ span.tbc, .badge, .mini-badge, .ribbon, .eyebrow-badge, .soon, .mobile-group, .m
   .swipe-row { scroll-padding-inline: 16px; }
   .daily-stats strong small { display: block; }
 }
+.cb-lang { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 10px; background: #fff; border-bottom: 1px solid var(--line); }
+.cb-lang button { min-height: 38px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--primary); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.cb-lang button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
