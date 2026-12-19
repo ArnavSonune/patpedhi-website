@@ -1,8 +1,9 @@
 import { MapPin, Phone, Clock, Mail, Navigation } from 'lucide-react';
+import EmailLink from '../common/EmailLink';
 import Button from '../common/Button';
 import Tbc from '../common/Tbc';
 import { branches } from '../../data/branches';
-import { siteConfig, emailLink } from '../../data/siteConfig';
+import { siteConfig } from '../../data/siteConfig';
 import { useLang } from '../../lib/i18n';
 
 const mapLink = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -39,7 +40,7 @@ export default function ContactBlock() {
           {siteConfig.phones.map((p) => (
             <p key={p.href}><Phone size={18} aria-hidden="true" /> <span><a href={`tel:${p.href}`}>{p.number}</a> <small className="ph-label">{tx(p.label)}</small></span></p>
           ))}
-          <p><Mail size={18} aria-hidden="true" /> {siteConfig.email ? <a {...emailLink()}>{siteConfig.email}</a> : <Tbc />}</p>
+          <p><Mail size={18} aria-hidden="true" /> {siteConfig.email ? <EmailLink /> : <Tbc />}</p>
           <p><Clock size={18} aria-hidden="true" /> {siteConfig.hours ? tx(siteConfig.hours) : <Tbc />}</p>
           <p><MapPin size={18} aria-hidden="true" /> {siteConfig.address ? tx(siteConfig.address) : <Tbc />}</p>
           <Button href="#contact" variant="secondary">{t('btn.contactUs')}</Button>

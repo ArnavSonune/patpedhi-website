@@ -648,3 +648,4 @@ span.tbc, .badge, .mini-badge, .ribbon, .eyebrow-badge, .soon, .mobile-group, .m
 .topbar-tag, .banner-tag2 { color: #e6edf7 !important; }
 .daily-tag { color: #fff; }
 .footer-tags { color: #c3d3ea; }
+.copied { font-size: 13px; font-weight: 600; margin-left: 6px; }
