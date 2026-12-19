@@ -82,7 +82,7 @@ main:focus { outline: none; }
 .header { position: sticky; top: 0; z-index: 50; background: var(--surface); box-shadow: 0 2px 14px rgba(6,31,66,.08); }
 .header-row { display: flex; align-items: center; gap: 20px; min-height: 78px; }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--primary-deep); flex: 0 1 auto; }
-.logo img { height: 50px; width: auto; }
+.logo img { flex: none; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); padding: 2px; object-fit: contain; }
 .logo svg { flex: none; }
 .logo-text { display: grid; line-height: 1.2; }
 .logo-text strong { font-size: 16px; font-weight: 700; color: var(--primary); max-width: 260px; }
@@ -600,6 +600,7 @@ html[lang='mr'] .select-field select { font-family: var(--font-mr); }
   .logo-text strong { font-size: 14px; max-width: 200px; }
   .logo-text small, .hide-sm { display: none !important; }
   .header-row { min-height: 66px; }
+  .logo img { width: 46px; height: 46px; }
   .lb-prev { left: 4px; } .lb-next { right: 4px; } .lb-close { right: 4px; top: -56px; }
   .fab { width: 48px; height: 48px; }
   .card-grid.four, .benefits, .cat-grid, .icon-list { grid-template-columns: minmax(0, 1fr); }

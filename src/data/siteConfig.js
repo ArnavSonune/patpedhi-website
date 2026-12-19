@@ -22,8 +22,8 @@ export const siteConfig = {
     drops: { en: 'Drop by drop, savings grow into wealth!', mr: 'थेंब थेंब साचते, बचतीतून संपत्ती वाढते!' },
   },
 
-  // Path to a logo image in /public/images, e.g. '/images/logo.png'. null = drawn emblem.
-  logo: null,
+  // Logo image in /public/images (relative path, so it works from any folder). null = drawn emblem.
+  logo: 'images/logo.png',
   established: { en: '1987–88', mr: '1987–88' },
   registrationNo: 'बीओएम/डब्लूपी/आरएसआर/सी/आर/११०८/सन ८७-८८',
 
