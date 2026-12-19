@@ -18,7 +18,7 @@ export const chairman = {
   name: null,     // TBC
   photo: null,
   message: null,  // TBC: array of paragraphs, { en: [...], mr: [...] }
-  quote: { en: 'With the support of your trust…!', mr: 'आपल्या विश्वासाची साथ…!' },
+  quote: { en: 'With the support of your trust', mr: 'आपल्या विश्वासाची साथ' },
 };
 
 // TBC: the society's official vision & mission statements

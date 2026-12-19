@@ -621,3 +621,30 @@ span.tbc, .badge, .mini-badge, .ribbon, .eyebrow-badge, .soon, .mobile-group, .m
   .floating .fab-wa, .floating .fab-call { display: none; }
   .floating { bottom: 68px; }
 }
+
+/* ---------- Hero refresh: navy panel, one button + text link, thin stripe ---------- */
+.hero::after, .page-banner::after, .daily-band::before { height: 2px; }
+.hero-btns { align-items: center; gap: 22px; }
+.hero-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 5px; }
+.hero-link:hover { text-decoration-color: #fff; }
+.hero-link svg { transition: transform .2s; }
+.hero-link:hover svg { transform: translateX(3px); }
+.hero-panel { width: 100%; max-width: 420px; aspect-ratio: 5 / 4; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 36px 40px; border-radius: var(--radius); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); color: #fff; }
+.hero-panel svg { color: var(--accent); margin-bottom: 8px; }
+.hero-panel strong { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; font-weight: 600; letter-spacing: -.01em; }
+.hero-panel span { font-size: 17px; color: #c3d3ea; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.16); }
+.hero-title { font-weight: 600; }
+/* Saffron only on buttons; no large orange or gold shapes */
+.photo.tone-2 { background: linear-gradient(135deg, #0E4A94, #3F6FB0); }
+.photo.tone-3 { background: linear-gradient(135deg, #082C5C, #1E5BAA); }
+.benefits li:nth-child(even) .benefit-icon { background: var(--primary); }
+@media (max-width: 680px) {
+  .hero-panel { aspect-ratio: auto; max-width: none; padding: 20px 22px; gap: 6px; }
+  .hero-panel svg { width: 32px; height: 32px; margin-bottom: 2px; }
+  .hero-panel strong { font-size: 30px; }
+  .hero-panel span { font-size: 15px; padding-top: 8px; }
+}
+/* Taglines in white/soft blue; gold kept for small icons and thin lines */
+.topbar-tag, .banner-tag2 { color: #e6edf7 !important; }
+.daily-tag { color: #fff; }
+.footer-tags { color: #c3d3ea; }

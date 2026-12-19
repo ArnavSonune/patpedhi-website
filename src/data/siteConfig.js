@@ -13,13 +13,13 @@ export const siteConfig = {
   shortName: { en: 'Jai Maa Sharda Credit Society', mr: 'जय माँ शारदा क्रेडिट सोसायटी' },
 
   // Main tagline (under the logo, page title)
-  tagline: { en: 'Trust… Cooperation… Prosperity…', mr: 'विश्वास… सहकार्य… समृद्धी…' },
+  tagline: { en: 'Trust · Cooperation · Prosperity', mr: 'विश्वास · सहकार्य · समृद्धी' },
   // Other taglines (hero, banners, footer)
   taglines: {
-    savings: { en: 'Your Savings – Your Progress!', mr: 'आपली बचत – आपली प्रगती!' },
-    dreams: { en: 'Your Dreams… Our Support…!', mr: 'स्वप्न तुमचे… साथ आमची…!' },
-    trust: { en: 'With the support of your trust…!', mr: 'आपल्या विश्वासाची साथ…!' },
-    drops: { en: 'Drop by drop, savings grow into wealth!', mr: 'थेंब थेंब साचते, बचतीतून संपत्ती वाढते!' },
+    savings: { en: 'Your savings, your progress', mr: 'आपली बचत, आपली प्रगती' },
+    dreams: { en: 'Your dreams, our support', mr: 'स्वप्न तुमचे, साथ आमची' },
+    trust: { en: 'With the support of your trust', mr: 'आपल्या विश्वासाची साथ' },
+    drops: { en: 'Drop by drop, savings grow into wealth', mr: 'थेंब थेंब साचते, बचतीतून संपत्ती वाढते' },
   },
 
   // Logo image in /public/images (relative path, so it works from any folder). null = drawn emblem.
