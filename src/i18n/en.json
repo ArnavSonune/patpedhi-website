@@ -154,5 +154,6 @@
   "wa.contact": "Name: {n}\nMobile: {p}\nType: {ty}\nBranch: {b}\n\n{m}",
   "wa.emi": "Hello, I would like to apply for a loan of {a}. EMI estimate: {e} per month for {m} months at {r}% p.a.",
   "wa.daily": "Hello, I would like to start the Daily Collection Scheme with {a} per day for {d} days.",
-  "downloads.none": "Forms are available at our office. Call us and we will tell you which documents to bring."
+  "downloads.none": "Forms are available at our office. Call us and we will tell you which documents to bring.",
+  "calc.emiDisclaimer": "EMI and interest amounts are indicative estimates. The final interest rate and repayment amount will be determined according to the society's approved policies and terms."
 }

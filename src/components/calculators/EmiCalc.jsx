@@ -71,7 +71,7 @@ export default function EmiCalc({ preset }) {
           <div><dt><i className="dot i" />{t('calc.totalInterest')}</dt><dd>{inr(interest)}</dd></div>
           <div className="sum"><dt>{t('calc.totalPayment')}</dt><dd>{inr(total)}</dd></div>
         </dl>
-        <Disclaimer light />
+        <Disclaimer light textKey="calc.emiDisclaimer" />
         <div className="calc-cta">
           <a className="btn btn-secondary" href={`tel:${mainPhone.href}`}><Phone size={18} aria-hidden="true" /> {t('btn.callToApply')}</a>
           <a className="btn btn-light" href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(t('wa.emi', { a: inr(P), e: inr(m), m: N, r: R }))}`} target="_blank" rel="noopener"><WhatsApp /> {t('btn.whatsappApply')}</a>
