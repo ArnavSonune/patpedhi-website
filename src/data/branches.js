@@ -7,7 +7,7 @@ export const branches = [
     name: { en: 'Head Office', mr: 'मुख्य कार्यालय' },
     address: null, // TBC
     phone: '+91 84339 63171',
-    hours: null, // TBC
+    hours: { en: '10 am – 4 pm', mr: 'सकाळी 10 ते दुपारी 4' },
     mapQuery: null, // TBC
     isHead: true,
   },

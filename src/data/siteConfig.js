@@ -36,7 +36,7 @@ export const siteConfig = {
 
   // Not known yet → shown as "Details coming soon"
   email: 'jmsharda29@gmail.com',
-  hours: null,
+  hours: { en: 'Office hours: 10 am – 4 pm', mr: 'कार्यालयीन वेळ: सकाळी 10 ते दुपारी 4' },
   address: null,
 
   social: {
@@ -47,8 +47,8 @@ export const siteConfig = {
 
   // Shown once in the footer while parts of the site are placeholders. Set to null when complete.
   demoNote: {
-    en: 'Some details (address, timings, board members, deposit rates) are still being added.',
-    mr: 'काही माहिती (पत्ता, वेळा, संचालक मंडळ, ठेवींचे व्याजदर) लवकरच उपलब्ध होईल.',
+    en: 'Some details (address, board members, deposit rates) are still being added.',
+    mr: 'काही माहिती (पत्ता, संचालक मंडळ, ठेवींचे व्याजदर) लवकरच उपलब्ध होईल.',
   },
 };
 
