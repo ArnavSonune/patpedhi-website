@@ -50,6 +50,5 @@ export const heroSlides = [
       mr: 'वैयक्तिक, वाहन आणि मालमत्ता कर्ज, त्वरित मंजुरी आणि लवचिक हप्त्यांसह.',
     },
     cta: { label: { en: 'View all loans', mr: 'सर्व कर्ज योजना' }, href: '#loans' },
-    cta2: { label: { en: 'Contact us', mr: 'संपर्क करा' }, href: '#contact' },
   },
 ];

@@ -18,7 +18,6 @@ export const navItems = [
     ],
   },
   { key: 'nav.branches', href: '#branches' },
-  { key: 'nav.downloads', href: '#download-forms' },
 ];
 
 // Flat list of { label, href, featured, group } for a mega item (mobile menu, sitemap)
