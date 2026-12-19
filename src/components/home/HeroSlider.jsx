@@ -10,7 +10,6 @@ export default function HeroSlider() {
   const { t, tx } = useLang();
   const track = useRef(null);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const n = heroSlides.length;
 
   const go = (i) => {
@@ -28,10 +27,9 @@ export default function HeroSlider() {
     return () => el.removeEventListener('scroll', on);
   }, []);
 
-  // Auto-play every 10s (off for reduced motion, hover or focus)
+  // Auto-play every 5s, always on
   useEffect(() => {
-    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => go(index + 1), 10000);
+    const id = setInterval(() => go(index + 1), 5000);
     return () => clearInterval(id);
   });
 
@@ -44,10 +42,6 @@ export default function HeroSlider() {
     <section
       className="hero"
       aria-roledescription="carousel"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       onKeyDown={onKey}
     >
       <div className="hero-track" ref={track} tabIndex={0}>
