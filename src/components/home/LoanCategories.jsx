@@ -16,7 +16,8 @@ export default function LoanCategories() {
           sub={t('home.loanSub')}
           action={<a className="link-more" href="#loans">{t('btn.viewAll')} <ArrowRight size={16} aria-hidden="true" /></a>}
         />
-        <div className="cat-grid">
+        <p className="swipe-hint" aria-hidden="true">{t('common.swipe')} <ArrowRight size={15} /></p>
+        <div className="cat-grid swipe-row">
           {loansByCategory.map((c) => (
             <article key={c.id} className="cat-card">
               <span className="scheme-icon"><Icon name={c.icon} /></span>

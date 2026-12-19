@@ -19,7 +19,8 @@ export default function SchemeCards({ kind, limit = 6 }) {
           sub={t(isDep ? 'home.depositSub' : 'home.loanSub')}
           action={<a className="link-more" href={href}>{t('btn.viewAll')} <ArrowRight size={16} aria-hidden="true" /></a>}
         />
-        <div className={`card-grid${list.length === 4 ? ' four' : ''}`}>
+        <p className="swipe-hint" aria-hidden="true">{t('common.swipe')} <ArrowRight size={15} /></p>
+        <div className={`card-grid swipe-row${list.length === 4 ? ' four' : ''}`}>
           {list.map((s) => <SchemeCard key={s.slug} scheme={s} kind={kind} />)}
         </div>
       </div>

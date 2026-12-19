@@ -164,5 +164,6 @@
   "chat.close": "Close chat",
   "chat.placeholder": "Type your question…",
   "chat.send": "Send",
-  "chat.note": "General information only. Never share your OTP, PIN or account number."
+  "chat.note": "General information only. Never share your OTP, PIN or account number.",
+  "common.swipe": "Swipe to see more"
 }
