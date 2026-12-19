@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, ArrowUp } from 'lucide-react';
 import { WhatsApp } from './Icon';
+import Chatbot from './Chatbot';
 import { siteConfig, mainPhone } from '../../data/siteConfig';
 import { useLang } from '../../lib/i18n';
 
@@ -17,6 +18,7 @@ export default function FloatingActions() {
   return (
     <>
     <div className="floating">
+      <Chatbot />
       <a className="fab fab-wa" href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener" aria-label={t('btn.whatsapp')} title={t('btn.whatsapp')}>
         <WhatsApp />
       </a>

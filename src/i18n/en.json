@@ -156,5 +156,13 @@
   "wa.daily": "Hello, I would like to start the Daily Collection Scheme with {a} per day for {d} days.",
   "downloads.none": "Forms are available at our office. Call us and we will tell you which documents to bring.",
   "calc.emiDisclaimer": "EMI and interest amounts are indicative estimates. The final interest rate and repayment amount will be determined according to the society's approved policies and terms.",
-  "common.emailCopied": "Email copied"
+  "common.emailCopied": "Email copied",
+  "chat.open": "Ask a question",
+  "chat.title": "Help assistant",
+  "chat.sub": "Loans, deposits & rates",
+  "chat.restart": "Start again",
+  "chat.close": "Close chat",
+  "chat.placeholder": "Type your question…",
+  "chat.send": "Send",
+  "chat.note": "General information only. Never share your OTP, PIN or account number."
 }
