@@ -35,7 +35,7 @@ export const siteConfig = {
   whatsapp: '918433963171', // country code + number, no "+" or spaces — TBC: confirm this number uses WhatsApp
 
   // Not known yet → shown as "Details coming soon"
-  email: null,
+  email: 'jmsharda29@gmail.com',
   hours: null,
   address: null,
 
