@@ -1,5 +1,4 @@
 import HeroSlider from '../components/home/HeroSlider';
-import QuickLinks from '../components/home/QuickLinks';
 import DailyFeature from '../components/home/DailyFeature';
 import LoanCategories from '../components/home/LoanCategories';
 import WhyChooseUs from '../components/home/WhyChooseUs';
@@ -12,7 +11,6 @@ export default function Home() {
   return (
     <>
       <HeroSlider />
-      <QuickLinks />
       <DailyFeature />
       <LoanCategories />
       <WhyChooseUs />
