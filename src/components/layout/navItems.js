@@ -6,14 +6,7 @@ import { loansByCategory } from '../../data/loans';
 // Used by Header, MegaMenu, MobileMenu and the Sitemap page.
 export const navItems = [
   { key: 'nav.home', href: '#home' },
-  {
-    key: 'nav.about', href: '#about', type: 'drop',
-    children: [
-      { key: 'nav.vision', href: '#about-vision' },
-      { key: 'nav.board', href: '#about-board' },
-      { key: 'nav.chairman', href: '#about-chairman' },
-    ],
-  },
+  { key: 'nav.about', href: '#about' }, // sub-pages hidden until board / chairman details exist
   { key: 'nav.deposits', href: '#deposits', type: 'mega', kind: 'deposit', schemes: deposits, allKey: 'nav.allDeposits' },
   { key: 'nav.loans', href: '#loans', type: 'mega', kind: 'loan', groups: loansByCategory, allKey: 'nav.allLoans' },
   { key: 'nav.rates', href: '#rates' },
@@ -25,7 +18,6 @@ export const navItems = [
     ],
   },
   { key: 'nav.branches', href: '#branches' },
-  { key: 'nav.gallery', href: '#gallery' },
   { key: 'nav.downloads', href: '#download-forms' },
 ];
 

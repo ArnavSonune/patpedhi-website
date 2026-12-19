@@ -6,7 +6,12 @@ const dict = { en, mr };
 const LangContext = createContext(null);
 
 function readLang() {
-  try { return localStorage.getItem('lang') === 'mr' ? 'mr' : 'en'; } catch { return 'en'; }
+  try {
+    const s = localStorage.getItem('lang');
+    if (s === 'mr' || s === 'en') return s;
+  } catch { /* storage unavailable */ }
+  // First visit: follow the browser language
+  try { return /^mr/i.test(navigator.language || '') ? 'mr' : 'en'; } catch { return 'en'; }
 }
 
 export function LangProvider({ children }) {

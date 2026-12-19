@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 import Field from './Field';
+import { Phone } from 'lucide-react';
+import { WhatsApp } from '../common/Icon';
+import { siteConfig, mainPhone } from '../../data/siteConfig';
 import Disclaimer from '../common/Disclaimer';
 import { usePersist } from '../../lib/persist';
 import { useLang } from '../../lib/i18n';
@@ -69,6 +72,10 @@ export default function EmiCalc({ preset }) {
           <div className="sum"><dt>{t('calc.totalPayment')}</dt><dd>{inr(total)}</dd></div>
         </dl>
         <Disclaimer light />
+        <div className="calc-cta">
+          <a className="btn btn-secondary" href={`tel:${mainPhone.href}`}><Phone size={18} aria-hidden="true" /> {t('btn.callToApply')}</a>
+          <a className="btn btn-light" href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(t('wa.emi', { a: inr(P), e: inr(m), m: N, r: R }))}`} target="_blank" rel="noopener"><WhatsApp /> {t('btn.whatsappApply')}</a>
+        </div>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Phone, Mail, Clock, MapPin, CheckCircle2 } from 'lucide-react';
 import PageBanner from '../components/common/PageBanner';
 import Tbc from '../components/common/Tbc';
+import { WhatsApp } from '../components/common/Icon';
 import { siteConfig } from '../data/siteConfig';
 import { branches } from '../data/branches';
 import { usePersist } from '../lib/persist';
@@ -12,17 +13,36 @@ const empty = { name: '', phone: '', email: '', type: 'enquiry', branch: branche
 export default function Contact() {
   const { t, tx } = useLang();
   const [form, setForm] = usePersist('contact.form', empty);
-  const [status, setStatus] = useState(null); // null | 'error' | name of sender
+  const [status, setStatus] = useState(null); // null | name of sender
+  const [errors, setErrors] = useState({});
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const set = (k) => (e) => { setForm({ ...form, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: null }); };
+
+  // 10-digit Indian mobile; accepts spaces, dashes and a +91 / 91 prefix
+  const cleanMobile = (v) => { let d = v.replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); return d; };
 
   const submit = (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim() || !form.message.trim()) { setStatus('error'); return; }
-    // Demo only: nothing is sent. Connect this to your backend / email service when going live.
+    const mobile = cleanMobile(form.phone);
+    const err = {};
+    if (!form.name.trim()) err.name = t('contact.errName');
+    if (!/^[6-9]\d{9}$/.test(mobile)) err.phone = t('contact.errPhone');
+    if (!form.message.trim()) err.message = t('contact.errMessage');
+    setErrors(err);
+    const first = ['name', 'phone', 'message'].find((k) => err[k]);
+    if (first) { setStatus(null); document.getElementById('c-' + first)?.focus(); return; }
+    // Opens WhatsApp with the message ready to send to the office
+    const branch = branches.find((b) => b.id === form.branch);
+    const text = t('wa.contact', {
+      n: form.name.trim(), p: mobile, ty: t('contact.' + form.type), b: branch ? tx(branch.name) : '', m: form.message.trim(),
+    });
+    window.open(`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     setStatus(form.name.trim());
     setForm(empty);
   };
+
+  const err = (k) => errors[k] ? { 'aria-invalid': true, 'aria-describedby': `c-${k}-err` } : {};
+  const msg = (k) => errors[k] && <span className="field-err" id={`c-${k}-err`} role="alert">{errors[k]}</span>;
 
   return (
     <>
@@ -32,8 +52,8 @@ export default function Contact() {
           <form className="form" onSubmit={submit} noValidate>
             <h2 className="h-sm">{t('contact.title')}</h2>
             <div className="form-row">
-              <label>{t('contact.name')}<input id="c-name" value={form.name} onChange={set('name')} autoComplete="name" required /></label>
-              <label>{t('contact.phone')}<input id="c-phone" type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" required /></label>
+              <label>{t('contact.name')}<input id="c-name" value={form.name} onChange={set('name')} autoComplete="name" required {...err('name')} />{msg('name')}</label>
+              <label>{t('contact.phone')}<input id="c-phone" type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" required {...err('phone')} />{msg('phone')}</label>
             </div>
             <div className="form-row">
               <label>{t('contact.email')}<input id="c-email" type="email" value={form.email} onChange={set('email')} autoComplete="email" /></label>
@@ -50,13 +70,13 @@ export default function Contact() {
                 {branches.map((b) => <option key={b.id} value={b.id}>{tx(b.name)}</option>)}
               </select>
             </label>
-            <label>{t('contact.message')}<textarea id="c-message" rows={5} value={form.message} onChange={set('message')} required /></label>
+            <label>{t('contact.message')}<textarea id="c-message" rows={5} value={form.message} onChange={set('message')} required {...err('message')} />{msg('message')}</label>
             {form.type === 'grievance' && <p className="fine">{t('contact.grievanceNote')}</p>}
-            {status === 'error' && <p className="form-msg err" role="alert">{t('contact.required')}</p>}
-            {status && status !== 'error' && (
-              <p className="form-msg ok" role="status"><CheckCircle2 size={18} aria-hidden="true" /> {t('contact.demoSent', { n: status })}</p>
+            {status && (
+              <p className="form-msg ok" role="status"><CheckCircle2 size={18} aria-hidden="true" /> {t('contact.sentWa', { n: status })}</p>
             )}
-            <button className="btn btn-primary" type="submit">{t('contact.submit')}</button>
+            <p className="fine">{t('contact.waNote')}</p>
+            <button className="btn btn-primary" type="submit"><WhatsApp /> {t('contact.submitWa')}</button>
           </form>
 
           <aside className="contact-card light">

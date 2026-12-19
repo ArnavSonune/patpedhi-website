@@ -137,5 +137,22 @@
   "gallery.soon": "Photo coming soon",
   "footer.registration": "Registration No.: {no} (est. {y})",
   "about.nameSoon": "Name coming soon",
-  "about.regLine": "Registration No.: {no}"
+  "about.regLine": "Registration No.: {no}",
+  "btn.callForRates": "Call for rates",
+  "btn.callToApply": "Call to apply",
+  "btn.whatsappApply": "WhatsApp us",
+  "btn.callShort": "Call",
+  "btn.waShort": "WhatsApp",
+  "btn.pause": "Pause slideshow",
+  "btn.play": "Play slideshow",
+  "contact.errName": "Please enter your name.",
+  "contact.errPhone": "Please enter a valid 10-digit mobile number.",
+  "contact.errMessage": "Please write a message.",
+  "contact.submitWa": "Send on WhatsApp",
+  "contact.waNote": "Your message will open in WhatsApp, ready to send to our office.",
+  "contact.sentWa": "Thank you, {n}. WhatsApp is opening with your message. Please press Send there to reach us.",
+  "wa.contact": "Name: {n}\nMobile: {p}\nType: {ty}\nBranch: {b}\n\n{m}",
+  "wa.emi": "Hello, I would like to apply for a loan of {a}. EMI estimate: {e} per month for {m} months at {r}% p.a.",
+  "wa.daily": "Hello, I would like to start the Daily Collection Scheme with {a} per day for {d} days.",
+  "downloads.none": "Forms are available at our office. Call us and we will tell you which documents to bring."
 }

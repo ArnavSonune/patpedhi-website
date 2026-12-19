@@ -25,16 +25,20 @@ export default function About({ section }) {
   const sub = { vision: 'nav.vision', board: 'nav.board', chairman: 'nav.chairman' }[section];
   const crumbs = sub ? [{ label: t('nav.about'), href: '#about' }, { label: t(sub) }] : [{ label: t('nav.about') }];
   const tg = siteConfig.taglines;
+  // Board / chairman sections appear only once real details are filled in data/directors.js
+  const boardReady = directors.some((d) => d.photo);
+  const chairmanReady = !!(chairman.name || chairman.message);
 
   return (
     <>
       <PageBanner title={tx(siteConfig.name)} intro={t('about.intro', { y: tx(siteConfig.established) })} crumbs={crumbs}>
         <p className="banner-tag2">{tx(siteConfig.tagline)}</p>
-        <div className="tabs-links">
-          <a href="#about-vision">{t('nav.vision')}</a>
-          <a href="#about-board">{t('nav.board')}</a>
-          <a href="#about-chairman">{t('nav.chairman')}</a>
-        </div>
+        {(boardReady || chairmanReady) && (
+          <div className="tabs-links">
+            {boardReady && <a href="#about-board">{t('nav.board')}</a>}
+            {chairmanReady && <a href="#about-chairman">{t('nav.chairman')}</a>}
+          </div>
+        )}
       </PageBanner>
 
       <section className="section" id="sec-vision">
@@ -42,7 +46,8 @@ export default function About({ section }) {
           <ul className="tagline-row">
             {[siteConfig.tagline, tg.savings, tg.dreams, tg.trust, tg.drops].map((x) => <li key={x.en}>{tx(x)}</li>)}
           </ul>
-          <div className="vm-grid">
+          {/* Vision & mission hidden until the text is provided */}
+          {false && <div className="vm-grid">
             <div className="vm-card">
               <span className="vm-icon"><Eye size={26} aria-hidden="true" /></span>
               <h2>{t('about.vision')}</h2>
@@ -53,12 +58,12 @@ export default function About({ section }) {
               <h2>{t('about.mission')}</h2>
               {mission ? <ul className="ticks">{tx(mission).map((m) => <li key={m}>{m}</li>)}</ul> : <Tbc />}
             </div>
-          </div>
+          </div>}
           <p className="fine">{t('about.regLine', { no: siteConfig.registrationNo })}</p>
         </div>
       </section>
 
-      <section className="section tint" id="sec-board">
+      {boardReady && <section className="section tint" id="sec-board">
         <div className="wrap">
           <h2 className="h-sm">{t('nav.board')} {directorsStatus === 'tbc' && <Tbc />}</h2>
           <div className="board-grid">
@@ -71,9 +76,9 @@ export default function About({ section }) {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
-      <section className="section" id="sec-chairman">
+      {chairmanReady && <section className="section" id="sec-chairman">
         <div className="wrap chairman">
           <div className="chairman-side">
             <Avatar photo={chairman.photo} size={160} />
@@ -89,7 +94,7 @@ export default function About({ section }) {
             {chairman.message ? tx(chairman.message).map((p, i) => <p key={i}>{p}</p>) : <Tbc />}
           </div>
         </div>
-      </section>
+      </section>}
     </>
   );
 }

@@ -1,4 +1,5 @@
-import { FileText, Download } from 'lucide-react';
+import { FileText, Download, Phone } from 'lucide-react';
+import { mainPhone } from '../data/siteConfig';
 import PageBanner from '../components/common/PageBanner';
 import { downloads } from '../data/downloads';
 import { useLang } from '../lib/i18n';
@@ -9,6 +10,14 @@ export default function Downloads() {
     <>
       <PageBanner title={t('nav.downloads')} intro={t('downloads.intro')} />
       <section className="section">
+        {!downloads.some((g) => g.items.some((it) => it.file)) ? (
+          <div className="wrap">
+            <div className="tbc-box">
+              <p>{t('downloads.none')}</p>
+              <a className="btn btn-secondary" href={`tel:${mainPhone.href}`}><Phone size={18} aria-hidden="true" /> {mainPhone.number}</a>
+            </div>
+          </div>
+        ) : (
         <div className="wrap downloads">
           {downloads.map((g) => (
             <div key={g.group.en} className="dl-group">
@@ -31,6 +40,7 @@ export default function Downloads() {
             </div>
           ))}
         </div>
+        )}
       </section>
     </>
   );

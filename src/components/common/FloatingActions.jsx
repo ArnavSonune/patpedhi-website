@@ -15,6 +15,7 @@ export default function FloatingActions() {
   }, []);
 
   return (
+    <>
     <div className="floating">
       <a className="fab fab-wa" href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener" aria-label={t('btn.whatsapp')} title={t('btn.whatsapp')}>
         <WhatsApp />
@@ -31,5 +32,11 @@ export default function FloatingActions() {
         <ArrowUp size={22} />
       </button>
     </div>
+    {/* Phone: fixed bottom bar instead of floating buttons */}
+    <div className="mobile-bar">
+      <a className="mb-call" href={`tel:${mainPhone.href}`}><Phone size={20} aria-hidden="true" /> {t('btn.callShort')}</a>
+      <a className="mb-wa" href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener"><WhatsApp /> {t('btn.waShort')}</a>
+    </div>
+    </>
   );
 }

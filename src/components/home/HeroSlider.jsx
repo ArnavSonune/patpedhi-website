@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import HeroArt from './HeroArt';
 import Button from '../common/Button';
 import { heroSlides } from '../../data/hero';
@@ -11,6 +11,7 @@ export default function HeroSlider() {
   const track = useRef(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [manual, setManual] = useState(false); // user stopped the slideshow
   const n = heroSlides.length;
 
   const go = (i) => {
@@ -30,7 +31,7 @@ export default function HeroSlider() {
 
   // Auto-play every 6s (off for reduced motion, hover or focus)
   useEffect(() => {
-    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (manual || paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = setInterval(() => go(index + 1), 6000);
     return () => clearInterval(id);
   });
@@ -49,6 +50,7 @@ export default function HeroSlider() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       onKeyDown={onKey}
+      onTouchStart={() => setManual(true)}
     >
       <div className="hero-track" ref={track} tabIndex={0}>
         {heroSlides.map((s, i) => {
@@ -80,6 +82,9 @@ export default function HeroSlider() {
           ))}
         </div>
         <button className="hero-arrow" onClick={() => go(index + 1)} aria-label={t('btn.next')}><ChevronRight size={22} /></button>
+        <button className="hero-pause" onClick={() => setManual(!manual)} aria-pressed={manual} aria-label={manual ? t('btn.play') : t('btn.pause')} title={manual ? t('btn.play') : t('btn.pause')}>
+          {manual ? <Play size={18} /> : <Pause size={18} />}
+        </button>
       </div>
     </section>
   );

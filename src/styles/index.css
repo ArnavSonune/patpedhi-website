@@ -592,3 +592,32 @@ html[lang='mr'] .select-field select { font-family: var(--font-mr); }
 
 /* Hero sits directly on the Daily Collection band: keep one accent line */
 .hero + .daily-band::before { display: none; }
+
+.daily-grid > :only-child { grid-column: 1 / -1; }
+
+/* ── Usability pass ───────────────────────────────────────── */
+:root { --secondary-dark: #B45309; }
+.btn-secondary, .lang-btn, .ribbon, .mini-badge, .eyebrow-badge, .skip, .fab-call { background: #B45309; color: #fff; }
+.btn-secondary:hover { background: #92400E; }
+.topbar { font-size: 14.5px; }
+.lang-btn { font-size: 14.5px; }
+span.tbc, .badge, .mini-badge, .ribbon, .eyebrow-badge, .soon, .mobile-group, .mega-group-title { font-size: 14px; }
+.fine, .disclaimer, .breadcrumb, .scheme-rate small, .cat-rate, .calc-label, .footer-bottom, .side-note, .logo-text small { font-size: 14.5px; }
+.mega-item small, .hbox > span, .daily-stats span, .daily-stats small, .de-sum span, .side-phone small, .hbox strong small { font-size: 14px; }
+.hero-pause { margin-left: auto; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.1); color: #fff; font-size: 14.5px; font-weight: 600; }
+.hero-pause:hover { background: rgba(255,255,255,.22); }
+.calc-cta { display: grid; gap: 10px; margin-top: 14px; }
+.calc-cta .btn { width: 100%; }
+.field-err { color: #A8322A; font-size: 14.5px; font-weight: 500; }
+.form [aria-invalid='true'] { border-color: #A8322A; }
+.scheme-call { align-self: flex-start; margin-bottom: 12px; position: relative; z-index: 1; }
+.mobile-bar { display: none; }
+@media (max-width: 680px) {
+  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; box-shadow: 0 -4px 18px rgba(6,31,66,.2); }
+  .mobile-bar a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; }
+  .mobile-bar .mb-call { background: #B45309; }
+  .mobile-bar .mb-wa { background: #1A7F43; }
+  body { padding-bottom: 56px; }
+  .floating .fab-wa, .floating .fab-call { display: none; }
+  .floating { bottom: 68px; }
+}

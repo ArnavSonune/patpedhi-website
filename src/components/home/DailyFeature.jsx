@@ -1,6 +1,5 @@
 import { Star, Calculator, ArrowRight } from 'lucide-react';
 import Button from '../common/Button';
-import DailyExample from '../daily/DailyExample';
 import { RateText } from '../common/Card';
 import { dailyScheme as s } from '../../data/deposits';
 import { siteConfig } from '../../data/siteConfig';
@@ -28,7 +27,6 @@ export default function DailyFeature() {
             <Button href="#calc-daily" variant="light"><Calculator size={16} aria-hidden="true" /> {t('btn.checkDaily')}</Button>
           </div>
         </div>
-        <DailyExample scheme={s} light />
       </div>
     </section>
   );

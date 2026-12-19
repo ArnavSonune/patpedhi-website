@@ -51,7 +51,15 @@ export default function App() {
     if (!/^(about|calc|emi)-/.test(route)) scrollTo(0, 0);
   }, [route]);
 
-  useEffect(() => { document.title = tx(siteConfig.name); }, [tx]);
+  // Tab title: "<page heading> | <society name>"
+  useEffect(() => {
+    const base = tx(siteConfig.name);
+    const id = setTimeout(() => {
+      const h = document.querySelector('main h1')?.textContent.trim();
+      document.title = route !== 'home' && h && h !== base ? `${h} | ${base}` : base;
+    });
+    return () => clearTimeout(id);
+  }, [tx, route]);
 
   return (
     <>
