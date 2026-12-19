@@ -3,7 +3,7 @@ import { Phone, Mail, Clock, MapPin, CheckCircle2 } from 'lucide-react';
 import PageBanner from '../components/common/PageBanner';
 import Tbc from '../components/common/Tbc';
 import { WhatsApp } from '../components/common/Icon';
-import { siteConfig } from '../data/siteConfig';
+import { siteConfig, emailLink } from '../data/siteConfig';
 import { branches } from '../data/branches';
 import { usePersist } from '../lib/persist';
 import { useLang } from '../lib/i18n';
@@ -85,7 +85,7 @@ export default function Contact() {
             {siteConfig.phones.map((p) => (
               <p key={p.href}><Phone size={18} aria-hidden="true" /> <span><a href={`tel:${p.href}`}>{p.number}</a> <small className="ph-label">{tx(p.label)}</small></span></p>
             ))}
-            <p><Mail size={18} aria-hidden="true" /> {siteConfig.email ? <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> : <Tbc />}</p>
+            <p><Mail size={18} aria-hidden="true" /> {siteConfig.email ? <a {...emailLink()}>{siteConfig.email}</a> : <Tbc />}</p>
             <p><Clock size={18} aria-hidden="true" /> {siteConfig.hours ? tx(siteConfig.hours) : <Tbc />}</p>
           </aside>
         </div>

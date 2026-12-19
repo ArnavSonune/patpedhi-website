@@ -2,7 +2,7 @@ import { MapPin, Phone, Mail } from 'lucide-react';
 import Logo from './Logo';
 import Tbc from '../common/Tbc';
 import { Facebook, Instagram, Youtube } from '../common/Icon';
-import { siteConfig } from '../../data/siteConfig';
+import { siteConfig, emailLink } from '../../data/siteConfig';
 import { useLang } from '../../lib/i18n';
 
 // Slim footer: address, contact, social links, sitemap link, registration note
@@ -33,7 +33,7 @@ export default function Footer() {
           {siteConfig.phones.map((p) => (
             <p key={p.href}><a href={`tel:${p.href}`}><Phone size={15} aria-hidden="true" /> {p.number}</a> <small className="ph-label">{tx(p.label)}</small></p>
           ))}
-          <p><Mail size={15} aria-hidden="true" /> {siteConfig.email ? <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> : <Tbc />}</p>
+          <p><Mail size={15} aria-hidden="true" /> {siteConfig.email ? <a {...emailLink()}>{siteConfig.email}</a> : <Tbc />}</p>
           {social.length > 0 && (
             <>
               <h3 className="mt">{t('footer.follow')}</h3>

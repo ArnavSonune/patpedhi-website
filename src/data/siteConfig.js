@@ -53,3 +53,12 @@ export const siteConfig = {
 };
 
 export const mainPhone = siteConfig.phones[0];
+
+// Email link: phones open their mail app (mailto); computers often have no mail app set up,
+// so there the link opens a new Gmail message in the browser instead.
+export function emailLink(email = siteConfig.email) {
+  const phone = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  return phone
+    ? { href: `mailto:${email}` }
+    : { href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`, target: '_blank', rel: 'noopener' };
+}
