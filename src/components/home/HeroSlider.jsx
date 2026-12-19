@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
-import Icon from '../common/Icon';
+import { ChevronLeft, ChevronRight} from 'lucide-react';
+import HeroArt from './HeroArt';
 import Button from '../common/Button';
 import { heroSlides } from '../../data/hero';
 import { useLang } from '../../lib/i18n';
@@ -55,21 +55,11 @@ export default function HeroSlider() {
                 <p>{tx(s.text)}</p>
                 <div className="hero-btns">
                   <Button href={s.cta.href} variant="secondary" tabIndex={i === index ? 0 : -1}>{tx(s.cta.label)}</Button>
-                  {s.cta2 && (
-                    <a className="hero-link" href={s.cta2.href} tabIndex={i === index ? 0 : -1}>
-                      {tx(s.cta2.label)} <ArrowRight size={18} aria-hidden="true" />
-                    </a>
-                  )}
+                  {s.cta2 && <Button href={s.cta2.href} variant="light" tabIndex={i === index ? 0 : -1}>{tx(s.cta2.label)}</Button>}
                 </div>
               </div>
               <div className="hero-pic">
-                {s.image ? <img src={s.image} alt="" /> : (
-                  <div className="hero-panel">
-                    <Icon name={s.panel.icon} size={44} strokeWidth={1.25} />
-                    <strong>{tx(s.panel.figure)}</strong>
-                    <span>{tx(s.panel.label)}</span>
-                  </div>
-                )}
+                {s.image ? <img src={s.image} alt="" /> : <HeroArt art={s.art} />}
               </div>
             </div>
           </div>
