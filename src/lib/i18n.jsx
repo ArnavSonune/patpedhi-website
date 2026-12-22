@@ -5,21 +5,11 @@ import mr from '../i18n/mr.json';
 const dict = { en, mr };
 const LangContext = createContext(null);
 
-function readLang() {
-  try {
-    const s = localStorage.getItem('lang');
-    if (s === 'mr' || s === 'en') return s;
-  } catch { /* storage unavailable */ }
-  // First visit: Marathi
-  return 'mr';
-}
-
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(readLang);
+  const [lang, setLang] = useState('mr'); // always opens in Marathi; English is one tap away
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    try { localStorage.setItem('lang', lang); } catch { /* storage unavailable */ }
   }, [lang]);
 
   // t('key', {x: 1}) → UI string with {x} replaced
