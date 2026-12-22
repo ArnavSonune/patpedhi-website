@@ -10,8 +10,8 @@ function readLang() {
     const s = localStorage.getItem('lang');
     if (s === 'mr' || s === 'en') return s;
   } catch { /* storage unavailable */ }
-  // First visit: follow the browser language
-  try { return /^mr/i.test(navigator.language || '') ? 'mr' : 'en'; } catch { return 'en'; }
+  // First visit: Marathi
+  return 'mr';
 }
 
 export function LangProvider({ children }) {
