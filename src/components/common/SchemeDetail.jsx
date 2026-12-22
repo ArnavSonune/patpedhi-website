@@ -5,7 +5,6 @@ import Icon from './Icon';
 import Tbc from './Tbc';
 import { SchemeCard, RateText } from './Card';
 import CollectionTable from '../daily/CollectionTable';
-import DailyExample from '../daily/DailyExample';
 import DailyCalc from '../calculators/DailyCalc';
 import { useLang } from '../../lib/i18n';
 import { periodRange } from '../../lib/scheme';
@@ -88,8 +87,6 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
 
             {isDaily && (
               <>
-                <h2>{t('daily.exampleHeading')}</h2>
-                <DailyExample scheme={scheme} />
                 <h2>{t('daily.tableHeading')}</h2>
                 <CollectionTable scheme={scheme} />
                 <h2>{t('daily.instructions')}</h2>
