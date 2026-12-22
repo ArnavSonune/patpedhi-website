@@ -19,7 +19,7 @@ export default function DailyFeature() {
           <p className="daily-tag2">{tx(s.tagline2)}</p>
           <div className="daily-stats">
             <div><span>{t('common.interest')} ({t('common.simple')})</span><strong><RateText scheme={s} /></strong></div>
-            <div><span>{t('common.period')}</span><strong>{periodRange(s, lang)} <small>({tx(s.periodNote)})</small></strong></div>
+            <div><span>{t('common.period')}</span><strong>{periodRange(s, lang)}{s.periodNote && <small> ({tx(s.periodNote)})</small>}</strong></div>
           </div>
           <p className="daily-drops">{tx(siteConfig.taglines.drops)}</p>
           <div className="hero-btns">

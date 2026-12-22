@@ -17,8 +17,8 @@ export const deposits = [
     tagline: { en: "Today's small savings, tomorrow's big wealth", mr: 'आजची छोटी बचत, उद्याची मोठी संपत्ती' },
     tagline2: { en: 'Safe savings, a strong future', mr: 'सुरक्षित बचत, सशक्त भविष्य' },
     rateMin: 5, rateMax: 5, rateType: 'pa', interestType: 'simple',
-    periodMin: 1, periodMax: 1, periodUnit: 'year',
-    periodNote: { en: '365 days', mr: '365 दिवस' },
+    // No fixed period: members can continue as long as they like
+    periodText: { en: 'No fixed limit', mr: 'कालावधीची मर्यादा नाही' },
     features: [
       { icon: 'CalendarDays', en: 'Fixed daily deposit facility', mr: 'दररोज ठराविक रक्कम जमा करण्याची सुविधा' },
       { icon: 'Clock', en: 'Save at your convenience', mr: 'आपल्या सोयीनुसार बचत' },
