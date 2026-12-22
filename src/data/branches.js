@@ -8,9 +8,9 @@ export const branches = [
     address: null, // TBC
     phone: '+91 84339 63171',
     hours: {
-      en: 'Monday to Friday, 10 am – 4 pm. Closed on 2nd and 4th Saturday.',
-      mr: 'सोमवार ते शुक्रवार, सकाळी 10 ते दुपारी 4. दुसरा व चौथा शनिवार बंद.',
-    },
+    en: 'Mon to Fri 10am-4pm\nClosed on 2nd and 4th Saturday',
+    mr: 'सोम ते शुक्र सकाळी 10 ते दुपारी 4\nदुसरा व चौथा शनिवार बंद',
+  },
     mapQuery: null, // TBC
     isHead: true,
   },
