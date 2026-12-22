@@ -13,7 +13,7 @@ export const deposits = [
     slug: 'daily-collection',
     icon: 'PiggyBank',
     featured: true,
-    name: { en: 'Daily Collection Scheme', mr: 'दैनिक ठेव संकलन योजना' },
+    name: { en: 'Daily Collection Scheme', mr: 'दैनिक ठेव बचत योजना' },
     tagline: { en: "Today's small savings, tomorrow's big wealth", mr: 'आजची छोटी बचत, उद्याची मोठी संपत्ती' },
     tagline2: { en: 'Safe savings, a strong future', mr: 'सुरक्षित बचत, सशक्त भविष्य' },
     rateMin: 5, rateMax: 5, rateType: 'pa', interestType: 'simple',

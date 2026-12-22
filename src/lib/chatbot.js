@@ -74,7 +74,7 @@ const callLinks = (lang) => [
 const menuOptions = (lang) => [
   { label: L(lang, 'Loans', 'कर्ज योजना'), q: 'loans' },
   { label: L(lang, 'Deposits', 'ठेव योजना'), q: 'deposits' },
-  { label: L(lang, 'Daily Collection', 'दैनिक ठेव संकलन'), q: 'deposit:daily-collection' },
+  { label: L(lang, 'Daily Collection', 'दैनिक ठेव बचत'), q: 'deposit:daily-collection' },
   { label: L(lang, 'Interest rates', 'व्याजदर'), q: 'rates' },
   { label: L(lang, 'Documents', 'कागदपत्रे'), q: 'docs' },
   { label: L(lang, 'Office & timings', 'कार्यालय व वेळ'), q: 'branch' },
