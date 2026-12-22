@@ -4,7 +4,6 @@ import Button from './Button';
 import Icon from './Icon';
 import Tbc from './Tbc';
 import { SchemeCard, RateText } from './Card';
-import CollectionTable from '../daily/CollectionTable';
 import DailyCalc from '../calculators/DailyCalc';
 import { useLang } from '../../lib/i18n';
 import { periodRange } from '../../lib/scheme';
@@ -87,8 +86,6 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
 
             {isDaily && (
               <>
-                <h2>{t('daily.tableHeading')}</h2>
-                <CollectionTable scheme={scheme} />
                 <h2>{t('daily.instructions')}</h2>
                 <IconList items={scheme.instructions} />
                 <h2>{t('nav.daily')}</h2>
