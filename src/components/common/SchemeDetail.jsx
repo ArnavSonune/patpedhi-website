@@ -86,8 +86,6 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
 
             {isDaily && (
               <>
-                <h2>{t('daily.instructions')}</h2>
-                <IconList items={scheme.instructions} />
                 <h2>{t('nav.daily')}</h2>
                 <DailyCalc />
               </>
