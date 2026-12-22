@@ -30,7 +30,6 @@ export const siteConfig = {
   // Phones: first one is the main number (top bar, call button)
   phones: [
     { number: '+91 84339 63171', href: '+918433963171', label: { en: 'Main', mr: 'मुख्य' }, status: 'tbc' },
-    { number: '+91 99303 30474', href: '+919930330474', label: { en: 'Daily collection', mr: 'दैनिक ठेव संकलन' }, status: 'tbc' },
   ],
   whatsapp: '918433963171', // country code + number, no "+" or spaces — TBC: confirm this number uses WhatsApp
 
