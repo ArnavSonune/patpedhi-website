@@ -750,3 +750,19 @@ p.hours { white-space: pre-line; }
 .tagline-row.slogans { margin: 24px 0 0; }
 .tagline-row.slogans { flex-direction: column; align-items: flex-start; }
 .tagline-row.slogans li { background: var(--primary); color: #fff; }
+
+/* ---------- Slogan band (separate from Key Benefits) ---------- */
+.slogan-band { position: relative; overflow: hidden; margin: 40px 0 8px; padding: 32px 32px 30px; border-radius: 24px;
+  background: linear-gradient(120deg, #EEF4FC 0%, #E3EDFA 55%, #D6E6F8 100%); display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: end; gap: 12px; }
+.slogan-bar { display: block; width: 72px; height: 4px; border-radius: 4px; background: var(--accent, #C9A227); margin-bottom: 14px; }
+.slogan-text h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; color: var(--primary); margin: 0 0 6px; line-height: 1.2; }
+.slogan-text p { font-size: 17px; color: var(--text-muted, #4A5568); margin: 0 0 20px; }
+.slogan-text ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.slogan-text li { display: flex; align-items: center; gap: 12px; background: var(--primary); color: #fff; border-radius: 999px; padding: 11px 20px 11px 16px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(11, 60, 125, .18); }
+.slogan-text li svg { flex: none; padding-right: 12px; box-sizing: content-box; border-right: 1px solid rgba(255,255,255,.35); }
+.slogan-art { width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .slogan-band { grid-template-columns: minmax(0, 1fr); padding: 24px 18px; }
+  .slogan-art { width: 150px; justify-self: end; margin-top: -8px; }
+  .slogan-text li { border-radius: 18px; font-size: 14px; }
+}

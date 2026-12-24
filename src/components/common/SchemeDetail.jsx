@@ -7,6 +7,7 @@ import { SchemeCard, RateText } from './Card';
 import DailyCalc from '../calculators/DailyCalc';
 import { useLang } from '../../lib/i18n';
 import { periodRange, rateRange } from '../../lib/scheme';
+import SloganBand from './SloganBand';
 import { siteConfig } from '../../data/siteConfig';
 
 // List of { icon, en, mr } items with icons (features, instructions)
@@ -85,9 +86,7 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
                 <IconList items={scheme.features} />
               </>
             )}
-            {scheme.slogans && tx(scheme.slogans) && (
-              <ul className="tagline-row slogans">{tx(scheme.slogans).map((x) => <li key={x}>{x}</li>)}</ul>
-            )}
+            {scheme.slogans && <SloganBand slogans={scheme.slogans} />}
 
             {isDaily && (
               <>
