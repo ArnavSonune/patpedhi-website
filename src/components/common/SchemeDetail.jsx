@@ -6,7 +6,7 @@ import Tbc from './Tbc';
 import { SchemeCard, RateText } from './Card';
 import DailyCalc from '../calculators/DailyCalc';
 import { useLang } from '../../lib/i18n';
-import { periodRange } from '../../lib/scheme';
+import { periodRange, rateRange } from '../../lib/scheme';
 import { siteConfig } from '../../data/siteConfig';
 
 // List of { icon, en, mr } items with icons (features, instructions)
@@ -46,7 +46,7 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
           <div className="hbox">
             <Percent size={22} aria-hidden="true" />
             <span>{t('common.interest')}{scheme.interestType === 'simple' && ` (${t('common.simple')})`}</span>
-            <strong><RateText scheme={scheme} /></strong>
+            <strong>{rateRange(scheme) == null ? <Tbc /> : <RateText scheme={scheme} />}</strong>
           </div>
           <div className="hbox">
             <CalendarRange size={22} aria-hidden="true" />
@@ -66,6 +66,8 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
       <section className="section">
         <div className="wrap detail">
           <div className="detail-main">
+            {scheme.description && tx(scheme.description).map((d) => <p key={d} className="detail-lead">{d}</p>)}
+
             {scheme.purposes?.length > 0 && (
               <>
                 <h2>{tx(scheme.purposesTitle) || t('common.purposes')}</h2>
@@ -79,7 +81,7 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
 
             {scheme.features.length > 0 && (
               <>
-                <h2>{t('common.features')}</h2>
+                <h2>{scheme.featuresTitle ? tx(scheme.featuresTitle) : t('common.features')}</h2>
                 <IconList items={scheme.features} />
               </>
             )}
@@ -89,6 +91,13 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
                 <h2>{t('nav.daily')}</h2>
                 <DailyCalc />
               </>
+            )}
+
+            {scheme.closing && (
+              <div className="about-closing">
+                <strong>{tx(siteConfig.shortName)}</strong>
+                <em>{tx(scheme.closing)}</em>
+              </div>
             )}
 
             {empty && (

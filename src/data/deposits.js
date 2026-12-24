@@ -39,12 +39,32 @@ export const deposits = [
   {
     slug: 'savings',
     icon: 'Wallet',
-    name: { en: 'Savings Account', mr: 'बचत खाते' },
-    tagline: null,
+    name: { en: 'Savings Account', mr: 'बचत ठेव खाते' },
+    tagline: { en: 'Save Today, Secure Your Tomorrow!', mr: 'आजची बचत, उद्याचे सुरक्षित भविष्य!' },
     summary: { en: 'A savings account for your everyday needs.', mr: 'दैनंदिन व्यवहारांसाठी बचत खाते.' },
+    // Paragraphs shown at the top of the scheme page
+    description: {
+      en: [
+        'Jai Maa Sharda Credit Society encourages the habit of saving money and building a secure financial future.',
+        'Our Savings Account facility is designed to help members save regularly, manage their money and develop financial discipline.',
+      ],
+      mr: [
+        'जय माँ शारदा क्रेडिट सोसायटी आपल्या सभासदांमध्ये नियमित बचतीची सवय निर्माण करण्यासाठी बचत ठेव खाते सुविधा उपलब्ध करून देते.',
+        'आपल्या कष्टाच्या पैशांची योग्य बचत करून भविष्यातील आर्थिक गरजा पूर्ण करण्यासाठी बचत खाते हा एक उत्तम पर्याय आहे.',
+      ],
+    },
     rateMin: null, rateMax: null,
     periodMin: null, periodMax: null, periodUnit: 'year',
-    features: [],
+    featuresTitle: { en: 'Key Benefits', mr: 'बचत खाते सुविधेची वैशिष्ट्ये' },
+    features: [
+      { icon: 'Repeat', en: 'Encourages regular savings habits.', mr: 'नियमित बचतीची सवय लावा.' },
+      { icon: 'Smile', en: 'Easy and convenient savings facility.', mr: 'सोपी आणि सुलभ बचत सुविधा.' },
+      { icon: 'ShieldCheck', en: 'Safe and systematic money management.', mr: 'पैशांचे योग्य नियोजन.' },
+      { icon: 'Users', en: 'Member-friendly services.', mr: 'सभासदांसाठी सोयीस्कर सेवा.' },
+      { icon: 'Percent', en: 'Attractive interest benefits as per applicable society rules.', mr: 'संस्थेच्या नियमानुसार आकर्षक व्याजदर.' },
+    ],
+    // Closing line under the name, at the end of the page
+    closing: { en: 'Your Savings, Your Security, Your Future!', mr: 'थोडी थोडी बचत, भविष्यासाठी मोठी संपत्ती!' },
     status: 'tbc',
   },
   {
