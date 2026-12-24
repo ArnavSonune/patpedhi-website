@@ -67,6 +67,9 @@ export default function SchemeDetail({ scheme, kind, all, groupName }) {
         <div className="wrap detail">
           <div className="detail-main">
             {scheme.description && tx(scheme.description).map((d) => <p key={d} className="detail-lead">{d}</p>)}
+            {scheme.slogans && tx(scheme.slogans) && (
+              <ul className="tagline-row">{tx(scheme.slogans).map((x) => <li key={x}>{x}</li>)}</ul>
+            )}
 
             {scheme.purposes?.length > 0 && (
               <>

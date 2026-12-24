@@ -65,17 +65,39 @@ export const deposits = [
     ],
     // Closing line under the name, at the end of the page
     closing: { en: 'Your Savings, Your Security, Your Future!', mr: 'थोडी थोडी बचत, भविष्यासाठी मोठी संपत्ती!' },
+    // Short slogans shown as chips (Marathi only)
+    slogans: {
+      mr: ['बचत करा आज, सुरक्षित करा उद्याचा काळ!', 'प्रत्येक रुपयाची बचत, स्वप्नपूर्तीची सुरुवात!', 'बचतीतून समृद्धीकडे!', 'तुमची बचत, तुमची प्रगती!'],
+    },
     status: 'tbc',
   },
   {
     slug: 'fixed',
     icon: 'Landmark',
-    name: { en: 'Fixed Deposit', mr: 'मुदत ठेव' },
-    tagline: null,
+    name: { en: 'Fixed Deposit (FD)', mr: 'मुदत ठेव योजना (FD)' },
+    tagline: { en: 'Invest Today, Enjoy a Better Tomorrow!', mr: 'आजची गुंतवणूक, उद्याचे सुरक्षित भविष्य!' },
     summary: { en: 'Deposit a lump sum for a fixed period.', mr: 'ठराविक कालावधीसाठी एकरकमी ठेव.' },
+    description: {
+      en: [
+        'Jai Maa Sharda Credit Society offers Fixed Deposit facilities to encourage savings and help members plan their financial future.',
+        'A Fixed Deposit is a convenient way to deposit a specific amount for a chosen period and earn interest as per the applicable rates and society rules.',
+      ],
+      mr: [
+        'जय माँ शारदा क्रेडिट सोसायटी आपल्या सभासदांना भविष्यातील आर्थिक नियोजनासाठी मुदत ठेव योजना उपलब्ध करून देते.',
+        'मुदत ठेव योजनेमध्ये ठराविक रक्कम निश्चित कालावधीसाठी जमा करून संस्थेच्या नियमानुसार आकर्षक व्याज मिळवता येते.',
+      ],
+    },
     rateMin: null, rateMax: null,
     periodMin: null, periodMax: null, periodUnit: 'year',
-    features: [],
+    featuresTitle: { en: 'Key Benefits', mr: 'मुदत ठेव योजनेची वैशिष्ट्ये' },
+    features: [
+      { icon: 'Percent', en: 'Attractive interest rates as per society policy.', mr: 'संस्थेच्या नियमानुसार आकर्षक व्याजदर.' },
+      { icon: 'CalendarClock', en: 'Flexible deposit tenure as available.', mr: 'उपलब्धतेनुसार विविध मुदतींचे पर्याय.' },
+      { icon: 'Target', en: 'Planned savings for future needs.', mr: 'भविष्यासाठी नियोजनबद्ध बचत.' },
+      { icon: 'TrendingUp', en: 'Interest benefits as per applicable terms.', mr: 'ठेवीवर नियमानुसार व्याजाचा लाभ.' },
+      { icon: 'Repeat', en: 'Helps develop a disciplined savings habit.', mr: 'नियमित बचतीला प्रोत्साहन.' },
+    ],
+    closing: { en: 'Your Money, Your Trust, Your Future!', mr: 'आजची बचत, उद्याची समृद्धी!' },
     status: 'tbc',
   },
   {
