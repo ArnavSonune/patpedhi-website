@@ -794,3 +794,4 @@ p.hours { white-space: pre-line; }
   table.rates td::before { margin-right: auto; }
 }
 @media (max-width: 600px) { table.rates td.r-name { justify-content: flex-start; } }
+.tagline-row li { background: var(--primary); color: #fff; }
