@@ -65,8 +65,9 @@ export const deposits = [
     ],
     // Closing line under the name, at the end of the page
     closing: { en: 'Your Savings, Your Security, Your Future!', mr: 'थोडी थोडी बचत, भविष्यासाठी मोठी संपत्ती!' },
-    // Short slogans shown as chips (Marathi only)
+    // Short slogans shown as chips below the benefits
     slogans: {
+      en: ['Save today, secure your tomorrow!', 'Every rupee saved is the start of a dream come true!', 'From savings to prosperity!', 'Your savings, your progress!'],
       mr: ['बचत करा आज, सुरक्षित करा उद्याचा काळ!', 'प्रत्येक रुपयाची बचत, स्वप्नपूर्तीची सुरुवात!', 'बचतीतून समृद्धीकडे!', 'तुमची बचत, तुमची प्रगती!'],
     },
     status: 'tbc',
@@ -103,12 +104,35 @@ export const deposits = [
   {
     slug: 'recurring',
     icon: 'Repeat',
-    name: { en: 'Recurring Deposit', mr: 'आवर्ती ठेव' },
-    tagline: null,
+    name: { en: 'Recurring Deposit (RD)', mr: 'आवर्ती ठेव योजना (RD)' },
+    tagline: { en: 'Save Little Every Month, Build a Better Future!', mr: 'थोडी थोडी बचत, भविष्यासाठी मोठी संपत्ती!' },
     summary: { en: 'Save a fixed amount every month.', mr: 'दरमहा ठराविक रकमेची बचत.' },
+    description: {
+      en: [
+        'Jai Maa Sharda Credit Society offers a Recurring Deposit facility to encourage regular savings and help members achieve their financial goals.',
+        'With a Recurring Deposit, members can deposit a fixed amount every month for a selected period and earn interest as per the applicable society rules.',
+      ],
+      mr: [
+        'जय माँ शारदा क्रेडिट सोसायटी आपल्या सभासदांना नियमित बचतीची सवय लावण्यासाठी आवर्ती ठेव योजना उपलब्ध करून देते.',
+        'या योजनेमध्ये सभासदांना दर महिन्याला ठराविक रक्कम जमा करून निश्चित कालावधीनंतर व्याजासह एकत्रित रक्कम मिळवण्याची संधी मिळते.',
+      ],
+    },
     rateMin: null, rateMax: null,
     periodMin: null, periodMax: null, periodUnit: 'month',
-    features: [],
+    featuresTitle: { en: 'Key Benefits', mr: 'आवर्ती ठेव योजनेची वैशिष्ट्ये' },
+    features: [
+      { icon: 'Coins', en: 'Small monthly savings.', mr: 'दर महिन्याला थोडी थोडी बचत.' },
+      { icon: 'Repeat', en: 'Develops regular saving habits.', mr: 'नियमित बचतीची सवय.' },
+      { icon: 'Wallet', en: 'Flexible deposit amounts as per society rules.', mr: 'संस्थेच्या नियमानुसार मासिक ठेव रक्कम.' },
+      { icon: 'CalendarClock', en: 'Different deposit periods as available.', mr: 'उपलब्धतेनुसार विविध कालावधींचे पर्याय.' },
+      { icon: 'TrendingUp', en: 'Interest benefits as per applicable terms.', mr: 'नियमानुसार व्याजाचा लाभ.' },
+      { icon: 'Target', en: 'Helps plan for future financial needs.', mr: 'भविष्यातील आर्थिक गरजांसाठी उत्तम नियोजन.' },
+    ],
+    slogans: {
+      en: ['Monthly savings, great wealth for the future!', 'Save a little at a time, fulfil big dreams!', 'A small start to saving, a new path to a prosperous future!', 'Savings every month, a promise of financial progress!'],
+      mr: ['दर महिन्याची बचत, भविष्यातील मोठी संपत्ती!', 'थोडे थोडे जमा करा, मोठे स्वप्न पूर्ण करा!', 'बचतीची छोटी सुरुवात, समृद्ध भविष्याची नवी वाट!', 'प्रत्येक महिन्याची बचत, आर्थिक प्रगतीची हमी!'],
+    },
+    closing: { en: 'Small Savings Today, Bigger Dreams Tomorrow!', mr: 'आजची छोटी बचत, उद्याची मोठी पुंजी!' },
     status: 'tbc',
   },
 ];

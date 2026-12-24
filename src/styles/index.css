@@ -747,3 +747,4 @@ p.hours { white-space: pre-line; }
 .about-closing em { font-size: 18px; color: var(--text); }
 @media (max-width: 960px) { .vm-grid.three { grid-template-columns: minmax(0, 1fr); } }
 .detail-lead { font-size: 17px; line-height: 1.7; }
+.tagline-row.slogans { margin: 24px 0 0; }
