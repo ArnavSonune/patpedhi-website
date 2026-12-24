@@ -95,6 +95,7 @@ export const loans = [
       { icon: 'House', en: 'Your home', mr: 'घरासाठी' },
       { icon: 'Briefcase', en: 'Your business', mr: 'व्यवसायासाठी' },
       { icon: 'Target', en: 'Other goals', mr: 'स्वप्नपूर्तीसाठी' },
+      { icon: 'Sparkles', en: 'Other personal needs', mr: 'इतर वैयक्तिक गरजांसाठी' },
     ],
     features: [
       { icon: 'Building2', en: 'Loan against your property', mr: 'आपल्या मालमत्तेवर कर्ज' },
