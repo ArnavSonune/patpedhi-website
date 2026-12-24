@@ -795,3 +795,7 @@ p.hours { white-space: pre-line; }
 }
 @media (max-width: 600px) { table.rates td.r-name { justify-content: flex-start; } }
 .tagline-row li { background: var(--primary); color: #fff; }
+/* Swipe rows: beat the single-column grid rules (e.g. .card-grid.four) so every card gets full width */
+@media (max-width: 680px) {
+  .swipe-row.swipe-row { grid-template-columns: none; grid-auto-columns: 82%; align-items: start; }
+}
