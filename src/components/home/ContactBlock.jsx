@@ -23,7 +23,7 @@ export default function ContactBlock() {
                 <MapPin size={18} aria-hidden="true" />
                 <div>
                   <strong>{tx(b.name)}</strong>
-                  <span>{b.address ?? <Tbc />}</span>
+                  <span>{b.address ? tx(b.address) : <Tbc />}</span>
                 </div>
                 {b.mapQuery && (
                   <a href={mapLink(b.mapQuery)} target="_blank" rel="noopener" aria-label={`${t('btn.directions')}: ${tx(b.name)}`}>
